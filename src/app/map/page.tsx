@@ -4,6 +4,7 @@ import { translatedMetadata } from "@/lib/metadata";
 import { getTranslations } from "next-intl/server";
 import { isMinecraftMapAvailable } from "@/lib/map/availability";
 import { MINECRAFT_MAP_URL } from "@/lib/map/url";
+import { PageJsonLd } from "@/components/page-json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   return translatedMetadata("map", "/map", { keywords: ["Minecraft", "Map", "Tretu", "Gaming", "Server", "Community"] });
@@ -15,6 +16,7 @@ export default async function MinecraftMapPage() {
 
   return (
     <div className="w-full px-4 py-12 md:px-6 lg:px-8">
+      <PageJsonLd metaKey="map" path="/map" />
       <div className="mx-auto max-w-[1200px]">
         <PageTitle title={t("title")} icon="map" />
       </div>

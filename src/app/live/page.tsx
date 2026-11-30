@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { EmbedGate } from "@/components/embed-gate";
 import { PageTitle } from "@/components/page-title";
 import { translatedMetadata } from "@/lib/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
 const TwitchEmbed = dynamic(
   () => import("@/components/twitch-embed").then((m) => ({ default: m.TwitchEmbed })),
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function LivestreamPage() {
   return (
     <div className="w-full px-4 py-12 md:px-6 lg:px-8">
+      <PageJsonLd metaKey="live" path="/live" />
       <div className="mx-auto max-w-[1200px]">
         <PageTitle title="Livestream" icon="twitch" />
       </div>

@@ -4,6 +4,7 @@ import { PageTitle } from "@/components/page-title";
 import { TeamspeakViewer, type TeamspeakViewerData } from "@/components/teamspeak/teamspeak-viewer";
 import { translatedMetadata } from "@/lib/metadata";
 import { getViewerSnapshot } from "@/lib/teamspeak/viewer";
+import { PageJsonLd } from "@/components/page-json-ld";
 
 /** Live channel tree (ServerQuery, cached 20 s in src/lib/teamspeak/viewer.ts). */
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ export default async function TeamspeakPage() {
   const initial = await initialData();
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-6 lg:px-8">
+      <PageJsonLd metaKey="teamspeak" path="/teamspeak" />
       <PageTitle title="Teamspeak" icon="teamspeak" />
       <TeamspeakViewer initial={initial} />
     </div>

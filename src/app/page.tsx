@@ -6,6 +6,7 @@ import Link from "next/link";
 import { PageTitle } from "@/components/page-title";
 import { translatedMetadata } from "@/lib/metadata";
 import { PLAY_URL } from "@/lib/nav/items";
+import { PageJsonLd } from "@/components/page-json-ld";
 
 const HomeShaderBg = dynamic(
   () => import("@/components/home-shader-bg").then((m) => ({ default: m.HomeShaderBg }))
@@ -18,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <div className="relative">
+      <PageJsonLd metaKey="home" path="/" />
       <section
         className="relative w-full overflow-visible"
         style={{

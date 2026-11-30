@@ -1,33 +1,48 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-import { PageTitle } from "@/components/page-title";
-import { translatedMetadata } from "@/lib/metadata";
 import { getTranslations } from "next-intl/server";
 
-const YouTubeVideoGrid = dynamic(
-  () => import("@/components/youtube-video-grid").then((m) => ({ default: m.YouTubeVideoGrid })),
-  {
-    loading: () => (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="aspect-video w-full animate-pulse rounded-lg bg-muted" />
-        ))}
-      </div>
-    ),
-  }
-);
+import { PageJsonLd } from "@/components/page-json-ld";
+import { PageTitle } from "@/components/page-title";
+import { YouTubeVideoGrid } from "@/components/youtube-video-grid";
+import { translatedMetadata } from "@/lib/metadata";
+import { fetchLatestVideos, type YouTubeVideoItem } from "@/lib/youtube";
+
+/** The feed is cached 5 minutes by fetch; render the page with it so the videos are in the HTML. */
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return translatedMetadata("videos", "/videos", { keywords: ["YouTube", "Videos", "Tretu", "Gaming", "Stream Highlights"] });
 }
 
+/** VideoObject per video (name, thumbnail, upload date, watch and embed URL): eligible for video results. */
+function videoList(videos: YouTubeVideoItem[]) {
+  return {
+    "@type": "ItemList",
+    numberOfItems: videos.length,
+    itemListElement: videos.map((video, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoObject",
+        name: video.title,
+        description: video.description || video.title,
+        thumbnailUrl: [video.thumbnail],
+        ...(video.publishedAt ? { uploadDate: video.publishedAt } : {}),
+        url: `https://www.youtube.com/watch?v=${video.id}`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+      },
+    })),
+  };
+}
+
 export default async function VideosPage() {
-  const t = await getTranslations("videos");
+  const [t, videos] = await Promise.all([getTranslations("videos"), fetchLatestVideos()]);
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-6 lg:px-8">
+      <PageJsonLd metaKey="videos" path="/videos" type="CollectionPage" extra={videos?.length ? { mainEntity: videoList(videos) } : undefined} />
       <PageTitle title={t("title")} icon="youtube" />
       <div>
-        <YouTubeVideoGrid />
+        <YouTubeVideoGrid initialVideos={videos} />
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { EmbedGate } from "@/components/embed-gate";
 import { PageTitle } from "@/components/page-title";
 import { translatedMetadata } from "@/lib/metadata";
+import { PageJsonLd } from "@/components/page-json-ld";
 
 const DiscordWidget = dynamic(
   () => import("@/components/discord-widget").then((m) => ({ default: m.DiscordWidget })),
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function DiscordPage() {
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-6 lg:px-8">
+      <PageJsonLd metaKey="discord" path="/discord" />
       <PageTitle title="Discord" icon="discord" />
       <div>
         <EmbedGate provider="discord" minHeight={400}>

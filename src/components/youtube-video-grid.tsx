@@ -13,16 +13,18 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { YouTubeVideoItem } from "@/app/api/youtube-videos/route";
+import type { YouTubeVideoItem } from "@/lib/youtube";
 
-export function YouTubeVideoGrid() {
+/** `initialVideos` come server-rendered from /videos (crawlers see them); without them the grid loads the API. */
+export function YouTubeVideoGrid({ initialVideos = null }: { initialVideos?: YouTubeVideoItem[] | null }) {
   const t = useTranslations("videos");
-  const [videos, setVideos] = useState<YouTubeVideoItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [videos, setVideos] = useState<YouTubeVideoItem[]>(initialVideos ?? []);
+  const [loading, setLoading] = useState(!initialVideos);
   const [error, setError] = useState<string | null>(null);
   const [openVideoId, setOpenVideoId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (initialVideos) return;
     fetch("/api/youtube-videos")
       .then((res) => res.json())
       .then((data) => {
@@ -33,7 +35,7 @@ export function YouTubeVideoGrid() {
       })
       .catch(() => setError(t("loadFailed")))
       .finally(() => setLoading(false));
-  }, [t]);
+  }, [t, initialVideos]);
 
   const openVideo = videos.find((v) => v.id === openVideoId);
 

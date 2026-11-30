@@ -13,7 +13,14 @@ export const SITE_NAME_FULL = "Tretu Gaming Community" as const;
 export const DEFAULT_DESCRIPTION =
   "Willkommen auf der Webseite von Tretu! Unser Ziel ist es, das Community-Erlebnis auf ein neues Level zu bringen. Von Gamern, für Gamer. Teamspeak, Discord, Livestreams, Minecraft-Map und mehr.";
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.svg`;
+/** Raster logo for schema.org (Organization.logo): search engines want a bitmap, at least 112 px square. */
+export const ORGANIZATION_LOGO = { url: `${SITE_URL}/logo-square.png`, width: 512, height: 512 } as const;
+
+/** Routes with their own preview image (`opengraph-image.tsx`, keys of OG_PAGES in src/lib/og-image.tsx). */
+export const OG_IMAGE_ROUTES = ["/", "/teamspeak", "/discord", "/ranking", "/live", "/videos", "/map", "/trt", "/status"] as const;
+
+/** Tretu exists since 2011 (footer "© 2011–…"). */
+export const FOUNDING_YEAR = "2011";
 
 export const LOCALE = "de_DE" as const;
 export const LANG = "de" as const;

@@ -87,7 +87,7 @@ export async function sendPushJob(db: Executor, job: JobRow, sender: Sender = we
     body: notification.body ?? "",
     url: absolute(notification.url),
     tag: notification.id,
-    icon: "/logo.svg",
+    icon: "/icons/icon-192.png",
   });
 
   let retryable = 0;
