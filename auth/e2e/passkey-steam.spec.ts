@@ -138,15 +138,15 @@ test("a Steam-only account sets a password together with an email to confirm, th
   await page.getByRole("button", { name: "Anmelden", exact: true }).click()
   await expect(page.getByRole("alert").filter({ hasText: "bestätige zuerst deine E-Mail-Adresse" })).toBeVisible()
 
-  // The link confirms the address (and signs in); afterwards username + password work.
+  // The link (opened signed out, e.g. on the phone) confirms the address without signing in; the new password works.
   await page.goto(await mailLinkFor(email))
-  await expect(page).toHaveURL(/\/konto/)
-  await page.goto("/konto?tab=profil")
-  await expect(page.getByText(email)).toBeVisible()
-  await page.getByRole("button", { name: "Abmelden", exact: true }).click()
+  await expect(page).toHaveURL(/\/login\?verified=1/)
+  await expect(page.getByText("Deine E-Mail-Adresse ist bestätigt.")).toBeVisible()
   await page.getByLabel("E-Mail oder Benutzername").fill(username)
   await page.getByLabel("Passwort", { exact: true }).fill(password)
   await page.getByRole("button", { name: "Anmelden", exact: true }).click()
   await expect(page).toHaveURL(/\/konto/)
   await expect(page.getByRole("heading", { name: "Hallo, Steam-Spieler!" })).toBeVisible()
+  await page.goto("/konto?tab=profil")
+  await expect(page.getByText(email)).toBeVisible()
 })

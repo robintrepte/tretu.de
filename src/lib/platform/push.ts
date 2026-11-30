@@ -3,7 +3,7 @@
  * The browser registers /platform-sw.js and sends its PushSubscription to /api/v1/me/push.
  */
 import { and, eq, sql } from "drizzle-orm";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { z } from "zod";
 
 import { platformNotifications, platformPushSubscriptions } from "@/db/platform-schema";

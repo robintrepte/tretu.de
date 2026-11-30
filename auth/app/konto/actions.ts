@@ -152,8 +152,13 @@ export async function setFirstPassword(newPassword: string, email?: string): Pro
   }
   if (!parsedEmail?.success) return { ok: true }
   try {
-    // An unconfirmed (placeholder) address changes only once the link sent to the new address is opened.
-    await auth.api.changeEmail({ body: { newEmail: parsedEmail.data, callbackURL: "/konto?tab=sicherheit" }, headers: requestHeaders })
+    // An unconfirmed (placeholder) address changes only once the link sent to the new address is opened. That link
+    // confirms the address (lib/auth.ts, user update hook) but does not sign in: in the same browser the login page
+    // forwards to the account, elsewhere it says the address is confirmed and the new password signs in.
+    await auth.api.changeEmail({
+      body: { newEmail: parsedEmail.data, callbackURL: `/login?verified=1&next=${encodeURIComponent("/konto?tab=sicherheit")}` },
+      headers: requestHeaders,
+    })
   } catch {
     return { ok: false, error: "email" }
   }

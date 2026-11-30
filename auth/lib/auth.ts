@@ -406,6 +406,9 @@ const enabledSocialProviders = {
   }),
 }
 
+/** Request contexts in which the user update hook confirmed an email change (see databaseHooks.user.update). */
+const confirmedEmailChanges = new WeakSet<object>()
+
 export const auth = betterAuth({
   appName: "Tretu-Konto",
   baseURL: issuer,
@@ -541,6 +544,26 @@ export const auth = betterAuth({
           await emitUserEvent("user.created", user.id)
         },
       },
+      update: {
+        // An email change confirmed through the link sent to the new address (Steam sign-ups and imported accounts
+        // giving a real address for a first password, see setFirstPassword). Since 1.7.2x Better Auth keeps the old
+        // `emailVerified` there, which for these accounts is false, so password sign-in would keep refusing the very
+        // address the link was just opened from. Every /verify-email update that sets an address went to that address
+        // (the only other token with `updateTo` is the unsent dummy for addresses that already exist), so it is
+        // confirmed. Better Auth no longer signs in from this link; the user lands on the login page instead.
+        before: async (data, context) => {
+          if (!context || context.path !== "/verify-email" || typeof data.email !== "string" || data.emailVerified !== false) return
+          confirmedEmailChanges.add(context)
+          return { data: { ...data, emailVerified: true } }
+        },
+        after: async (user, context) => {
+          // Only the changes confirmed above: plain verifications are audited by afterEmailVerification.
+          if (!context || !confirmedEmailChanges.has(context)) return
+          const headers = context.request?.headers ?? context.headers
+          await audit("email.verified", { userId: user.id, ipAddress: requestIp(headers), userAgent: headers?.get("user-agent") })
+          await emitUserEvent("user.updated", user.id)
+        },
+      },
     },
     session: {
       create: {
@@ -620,6 +643,12 @@ export const auth = betterAuth({
       scopes: [...TRETU_SCOPES],
       grantTypes: ["authorization_code", "refresh_token"],
       allowDynamicClientRegistration: false,
+      // Better Auth ≥ 1.7.2x rejects http redirects for confidential ("web") clients, loopback included. In local
+      // development and the integration tests the apps run on http://localhost: allow loopback hosts there, and only
+      // while auth itself runs on plain HTTP. Production (https issuer) keeps the strict default; native clients such
+      // as Hollowmere's http://127.0.0.1 callback are allowed by Better Auth either way.
+      allowInsecureRedirectUri: (url) =>
+        !isHttps && (url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]"),
       accessTokenExpiresIn: 60 * 60,
       idTokenExpiresIn: 60 * 60,
       refreshTokenExpiresIn: 60 * 60 * 24 * 60,

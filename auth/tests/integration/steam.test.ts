@@ -17,6 +17,8 @@ import {
   steamAssertion,
   steamNext,
   steamSignIn,
+  linkIn,
+  waitForMail,
 } from "./helpers"
 
 /** "Mit Steam anmelden" against the local stub Steam OpenID provider (STEAM_OPENID_ENDPOINT, tests only). */
@@ -283,5 +285,35 @@ describe("admin API: Steam and TeamSpeak links", () => {
     const res = await signed("DELETE", "/api/v1/links", { sub: user!.id, provider: "steam" })
     expect(res.status).toBe(409)
     expect(await res.json()).toMatchObject({ error: "last_sign_in_method" })
+  })
+})
+
+describe("a Steam account gives a real email address (first password)", () => {
+  it("the link to the new address confirms it, without signing in, and is audited once", async () => {
+    const id = steamId()
+    await mockSteamPlayer(id, "Mailfreund")
+    const jar = new Jar()
+    await steamSignIn(jar, id)
+    const before = (await steamUser(id))!
+    expect(before.email_verified).toBe(false)
+
+    const email = `steam.mail.${Date.now().toString(36)}@example.test`
+    const callbackURL = `/login?verified=1&next=${encodeURIComponent("/konto?tab=sicherheit")}`
+    const since = Date.now()
+    const change = await request(jar, "/api/auth/change-email", { method: "POST", json: { newEmail: email, callbackURL } })
+    expect(change.status).toBe(200)
+    expect((await steamUser(id))!.email).toBe(before.email)
+
+    // Opened signed out (another device): the address is now the account's, confirmed, and no session is created.
+    const elsewhere = new Jar()
+    const opened = await request(elsewhere, linkIn(await waitForMail(email, /./, 10_000, since)))
+    expect(opened.status).toBe(302)
+    expect(locationOf(opened).pathname + locationOf(opened).search).toBe(callbackURL)
+    expect(await sessionOf(elsewhere)).toBeNull()
+    const after = (await steamUser(id))!
+    expect(after).toMatchObject({ email, email_verified: true })
+
+    const audited = await sql<{ event: string }[]>`select event from audit_log where user_id = ${after.id} and event = 'email.verified'`
+    expect(audited).toHaveLength(1)
   })
 })

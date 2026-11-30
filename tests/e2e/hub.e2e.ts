@@ -137,7 +137,7 @@ test("production refuses to start without the Tretu-Konto configuration", async 
 
 test("privacy policy and terms describe the Tretu-Konto-only sign-in (German and English)", async ({ page, context, baseURL }) => {
   await page.goto("/datenschutz");
-  await expect(page.getByText("Stand: 2. November 2026")).toBeVisible();
+  await expect(page.getByText("Stand: 30. November 2026")).toBeVisible();
   await expect(page.locator("#konto")).toContainText("ausschließlich über „Mit Tretu-Konto anmelden“");
   await expect(page.locator("#konto")).toContainText("über die Kennung deines bisherigen Kontos");
   await expect(page.locator("#konto")).toContainText("Steam (Valve Corporation");
@@ -153,7 +153,7 @@ test("privacy policy and terms describe the Tretu-Konto-only sign-in (German and
 
   await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: baseURL! }]);
   await page.goto("/datenschutz");
-  await expect(page.getByText("Last updated: 2 November 2026")).toBeVisible();
+  await expect(page.getByText("Last updated: 30 November 2026")).toBeVisible();
   await expect(page.locator("#konto")).toContainText("sign you in only via “Sign in with your Tretu account”");
   await expect(page.locator("#saga")).toContainText("You sign in to Saga only with the Tretu account");
   await expect(page.locator("#hollowmere")).toContainText("sign-in only with the Tretu account");
