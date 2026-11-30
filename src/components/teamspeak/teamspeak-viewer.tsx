@@ -289,7 +289,7 @@ function ConnectCard({ data, failed }: { data: TeamspeakViewerData | null; faile
   const live = Boolean(data) && !data?.stale && !failed;
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+    <div>
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{ti("users")}</p>
@@ -324,7 +324,7 @@ function ConnectCard({ data, failed }: { data: TeamspeakViewerData | null; faile
       </div>
 
       {server && (server.uptimeSec || server.version) ? (
-        <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border/70 pt-4 text-sm">
+        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
           {server.uptimeSec ? (
             <div>
               <dt className="text-xs text-muted-foreground">{ti("uptime")}</dt>
@@ -360,7 +360,7 @@ function HowToCard() {
   ];
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+    <div className="border-t border-border/60 pt-6">
       <h2 className="text-base font-semibold">{ti("howTitle")}</h2>
       <ol className="mt-4 space-y-3">
         {steps.map((step, i) => (
@@ -387,7 +387,7 @@ function HowToCard() {
 
 function TreeSkeleton() {
   return (
-    <div className="space-y-1.5 p-3" aria-hidden>
+    <div className="space-y-1.5 py-3" aria-hidden>
       {[60, 42, 50, 35, 55, 30, 46].map((w, i) => (
         <div key={i} className="flex h-6 items-center gap-2" style={{ paddingLeft: (i % 3) * INDENT_PX }}>
           <div className="size-4 rounded-full bg-muted motion-safe:animate-pulse" />
@@ -457,18 +457,11 @@ export function TeamspeakViewer({ initial }: { initial: TeamspeakViewerData | nu
   const stale = Boolean(data && (data.stale || failed));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr]">
-      <div className="lg:col-start-2 lg:row-start-1">
-        <ConnectCard data={data} failed={failed} />
-      </div>
-
-      <section
-        aria-label={t("treeLabel")}
-        className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start"
-      >
-        <div className="flex items-center gap-2 border-b border-border/70 bg-muted/40 px-3 py-2.5">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+      <section aria-label={t("treeLabel")} className="min-w-0">
+        <div className="flex items-center gap-2 border-b border-border/60 pb-3">
           <TsServerIcon className="size-5" />
-          <span className="min-w-0 truncate font-semibold">{data?.server.name ?? "TeamSpeak"}</span>
+          <span className="min-w-0 truncate text-lg font-semibold">{data?.server.name ?? "TeamSpeak"}</span>
           {data ? (
             <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
               <Users className="size-3.5" />
@@ -483,7 +476,7 @@ export function TeamspeakViewer({ initial }: { initial: TeamspeakViewerData | nu
 
         {data ? (
           <TreeContext.Provider value={tree}>
-            <div role="tree" aria-label={t("treeLabel")} className="p-1.5 text-[13px]">
+            <div role="tree" aria-label={t("treeLabel")} className="-mx-2 py-2 text-[13px]">
               {data.channels.map((channel) => (
                 <ChannelNode key={channel.id} channel={channel} depth={0} />
               ))}
@@ -495,11 +488,11 @@ export function TeamspeakViewer({ initial }: { initial: TeamspeakViewerData | nu
             <TreeSkeleton />
           </>
         ) : (
-          <p className="px-5 py-12 text-center text-sm text-muted-foreground">{t("unavailable")}</p>
+          <p className="py-12 text-center text-sm text-muted-foreground">{t("unavailable")}</p>
         )}
 
         {data ? (
-          <div className="flex items-center justify-between gap-3 border-t border-border/70 px-3 py-2 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground">
             <span suppressHydrationWarning className={cn(stale && "text-amber-700 dark:text-amber-400")}>
               {stale ? t("stale", { time: time! }) : t("updated", { time: time! })}
             </span>
@@ -508,9 +501,10 @@ export function TeamspeakViewer({ initial }: { initial: TeamspeakViewerData | nu
         ) : null}
       </section>
 
-      <div className="lg:col-start-2 lg:row-start-2">
+      <aside className="space-y-6 border-t border-border/60 pt-8 lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start lg:border-t-0 lg:pt-0">
+        <ConnectCard data={data} failed={failed} />
         <HowToCard />
-      </div>
+      </aside>
     </div>
   );
 }
