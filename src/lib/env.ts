@@ -17,8 +17,6 @@ export const DISCORD_SERVER_ID =
 export const TWITCH_CHANNEL =
   process.env.NEXT_PUBLIC_TWITCH_CHANNEL ?? "tretude";
 
-const defaultTsViewerId = 1118784;
-const parsedTsViewer = Number(process.env.NEXT_PUBLIC_TSVIEWER_ID);
-export const TSVIEWER_ID = Number.isFinite(parsedTsViewer)
-  ? parsedTsViewer
-  : defaultTsViewerId;
+/** Public TeamSpeak address for "Connect" links (tretu.de has a _ts3._udp SRV record pointing at the server). */
+export const TEAMSPEAK_ADDRESS =
+  process.env.NEXT_PUBLIC_TEAMSPEAK_ADDRESS?.trim() || "tretu.de";

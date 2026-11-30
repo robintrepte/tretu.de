@@ -53,12 +53,12 @@ const securityHeaders = [
       "default-src 'self'",
       // 'unsafe-inline': Next.js inline bootstrap scripts (no nonce setup). 'unsafe-eval': the WebGL shader library of the
       // home page feature-detects `new Function`. Everything else is limited to these hosts.
-      `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.tsviewer.com https://www.tsviewer.com`,
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https: blob:",
       "font-src 'self' data:",
       "connect-src 'self' https://www.googleapis.com",
-      "frame-src 'self' https://embed.twitch.tv https://discord.com https://www.youtube.com https://www.youtube-nocookie.com https://map.tretu.de https://www.tsviewer.com",
+      "frame-src 'self' https://embed.twitch.tv https://discord.com https://www.youtube.com https://www.youtube-nocookie.com https://map.tretu.de",
       "manifest-src 'self'",
       "media-src 'self' https:",
       "object-src 'none'",

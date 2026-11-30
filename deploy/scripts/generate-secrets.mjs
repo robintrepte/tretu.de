@@ -204,7 +204,7 @@ function specs(domain, s) {
         ["NEXT_PUBLIC_SITE_URL", u.web],
         ["NEXT_PUBLIC_DISCORD_SERVER_ID", "262342293250506752"],
         ["NEXT_PUBLIC_TWITCH_CHANNEL", "tretude"],
-        ["NEXT_PUBLIC_TSVIEWER_ID", "1118784"],
+        ["NEXT_PUBLIC_TEAMSPEAK_ADDRESS", "tretu.de"],
         "# Server",
         ["YOUTUBE_CHANNEL_ID", "UCrn4oucvfow7jUNGSeE7ySg"],
         ["DATABASE_URL", { db: ["tretu_web", "tretu_web"] }],

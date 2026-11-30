@@ -75,8 +75,7 @@ export function DatenschutzEn() {
             views with its own statistics, without cookies, which only store daily totals.
           </li>
           <li>
-            We only use strictly necessary cookies and storage. Content from Twitch, Discord and TSViewer only loads when you click
-            on it.
+            We only use strictly necessary cookies and storage. Content from Twitch and Discord only loads when you click on it.
           </li>
           <li>
             Your Tretu account signs you in to all services – the services have no other sign-in any more (guest access in Play
@@ -186,7 +185,7 @@ export function DatenschutzEn() {
             ["theme (local storage)", "Remembers light/dark mode.", "until you delete it"],
             [
               "tretu-embeds (local storage)",
-              "Remembers which embedded content (Twitch, Discord, TSViewer) should always load – only if you choose “always load”.",
+              "Remembers which embedded content (Twitch, Discord) should always load – only if you choose “always load”.",
               "until you delete it",
             ],
             [
@@ -197,7 +196,7 @@ export function DatenschutzEn() {
           ]}
         />
         <P>
-          Third-party content that may set its own cookies (Twitch, the Discord widget, TSViewer) only loads after you click
+          Third-party content that may set its own cookies (Twitch, the Discord widget) only loads after you click
           “load”. That click is your consent under § 25(1) TDDDG and Art. 6(1)(a) GDPR; you can withdraw it by deleting the
           “tretu-embeds” entry or the site data in your browser. You can view and delete cookies and local storage in your browser
           at any time; without the session cookie, however, you cannot stay signed in.
@@ -354,9 +353,6 @@ export function DatenschutzEn() {
           <li>
             Discord widget: Discord Inc., 444 De Haro Street, Suite 200, San Francisco, CA 94107, USA –{" "}
             <A href="https://discord.com/privacy">privacy policy</A>.
-          </li>
-          <li>
-            TSViewer (display of the TeamSpeak channels): loaded from tsviewer.com – <A href="https://www.tsviewer.com">tsviewer.com</A>.
           </li>
           <li>
             YouTube videos: if you click a video in the video overview, it is played in privacy-enhanced mode
@@ -558,6 +554,12 @@ export function DatenschutzEn() {
             nickname, channel, connection times and server groups; voice is transmitted but not recorded. Section 7 applies to the
             ranking. The legal basis is Art. 6(1)(b) and (f) GDPR.
           </P>
+          <P>
+            The channel overview at tretu.de/teamspeak is read by our own web server over the ServerQuery interface and publicly
+            shows what everyone on the server sees: channels, nicknames, away and mute status. We keep the overview in memory for
+            only about 20 seconds and do not store it. No third party is involved. The legal basis is Art. 6(1)(f) GDPR (community
+            overview); if you do not want to appear, choose a different nickname or contact us.
+          </P>
         </Sub>
         <Sub title="Discord server and bots">
           <P>
@@ -654,7 +656,7 @@ export function DatenschutzEn() {
             ["OpenAI, Anthropic PBC, Amazon Bedrock", "AI companion Astra (Minecraft)", "processor"],
             ["Discord, Google, Apple, Valve (Steam)", "sign-in to the Tretu account, if you choose it", "own responsibility"],
             ["Push services of browser vendors", "delivery of push notifications", "own responsibility"],
-            ["Twitch, Discord, TSViewer, YouTube", "embedded content after your click", "own responsibility"],
+            ["Twitch, Discord, YouTube", "embedded content after your click", "own responsibility"],
             ["Panoramax instances, OpenStreetMap Foundation", "images and maps in Globetrotter (Play)", "own responsibility"],
             ["Meta Platforms Ireland Ltd.", "Facebook page statistics", "joint responsibility"],
             ["Authorities, courts, advisers", "where legally required or to pursue legal claims", "own responsibility"],

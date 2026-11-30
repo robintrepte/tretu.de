@@ -75,8 +75,8 @@ export function DatenschutzDe() {
             zählt Seitenaufrufe mit einer eigenen Statistik ohne Cookies, die nur Tagessummen speichert.
           </li>
           <li>
-            Wir setzen nur technisch notwendige Cookies und Speichereinträge ein. Inhalte von Twitch, Discord und TSViewer laden
-            erst, wenn du sie anklickst.
+            Wir setzen nur technisch notwendige Cookies und Speichereinträge ein. Inhalte von Twitch und Discord laden erst, wenn du
+            sie anklickst.
           </li>
           <li>
             Mit deinem Tretu-Konto meldest du dich bei allen Diensten an – eine andere Anmeldung haben die Dienste nicht mehr
@@ -189,7 +189,7 @@ export function DatenschutzDe() {
             ["theme (lokaler Speicher)", "Merkt sich hell/dunkel.", "bis du ihn löschst"],
             [
               "tretu-embeds (lokaler Speicher)",
-              "Merkt sich, welche eingebetteten Inhalte (Twitch, Discord, TSViewer) immer geladen werden sollen – nur wenn du „immer laden“ wählst.",
+              "Merkt sich, welche eingebetteten Inhalte (Twitch, Discord) immer geladen werden sollen – nur wenn du „immer laden“ wählst.",
               "bis du ihn löschst",
             ],
             [
@@ -200,7 +200,7 @@ export function DatenschutzDe() {
           ]}
         />
         <P>
-          Inhalte von Drittanbietern, die selbst Cookies setzen können (Twitch, Discord-Widget, TSViewer), laden wir erst, wenn
+          Inhalte von Drittanbietern, die selbst Cookies setzen können (Twitch, Discord-Widget), laden wir erst, wenn
           du auf „laden“ klickst. Dieser Klick ist deine Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO; du
           kannst sie widerrufen, indem du den Eintrag „tretu-embeds“ bzw. die Website-Daten in deinem Browser löschst. Du kannst
           Cookies und lokalen Speicher jederzeit in deinem Browser einsehen und löschen; ohne Sitzungs-Cookie ist eine Anmeldung
@@ -363,10 +363,6 @@ export function DatenschutzDe() {
           <li>
             Discord-Widget: Discord Inc., 444 De Haro Street, Suite 200, San Francisco, CA 94107, USA –{" "}
             <A href="https://discord.com/privacy">Datenschutzerklärung</A>.
-          </li>
-          <li>
-            TSViewer (Anzeige der TeamSpeak-Kanäle): wird von tsviewer.com geladen –{" "}
-            <A href="https://www.tsviewer.com">tsviewer.com</A>.
           </li>
           <li>
             YouTube-Videos: Klickst du in der Video-Übersicht auf ein Video, wird es über den erweiterten Datenschutzmodus
@@ -581,6 +577,13 @@ export function DatenschutzDe() {
             TeamSpeak-Identität, deinen Nickname, Kanal, Verbindungszeiten und Server-Gruppen; Sprache wird übertragen, aber nicht
             aufgezeichnet. Für das Ranking gilt Abschnitt 7. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO.
           </P>
+          <P>
+            Die Kanalübersicht unter tretu.de/teamspeak liest unser Webserver selbst über die ServerQuery-Schnittstelle aus und
+            zeigt öffentlich, was jeder auf dem Server sieht: Kanäle, Nicknames, Abwesenheits- und Stummschalt-Status. Wir halten
+            die Übersicht nur kurz (rund 20 Sekunden) im Arbeitsspeicher und speichern sie nicht. Ein Drittanbieter ist daran
+            nicht beteiligt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Community-Übersicht); wer nicht erscheinen möchte,
+            kann einen anderen Nickname wählen oder uns kontaktieren.
+          </P>
         </Sub>
         <Sub title="Discord-Server und Bots">
           <P>
@@ -683,7 +686,7 @@ export function DatenschutzDe() {
             ["OpenAI, Anthropic PBC, Amazon Bedrock", "KI-Mitspielerin Astra (Minecraft)", "Auftragsverarbeiter"],
             ["Discord, Google, Apple, Valve (Steam)", "Anmeldung am Tretu-Konto, wenn du sie wählst", "eigene Verantwortung"],
             ["Push-Dienste der Browser-Hersteller", "Zustellung von Push-Benachrichtigungen", "eigene Verantwortung"],
-            ["Twitch, Discord, TSViewer, YouTube", "eingebettete Inhalte nach deinem Klick", "eigene Verantwortung"],
+            ["Twitch, Discord, YouTube", "eingebettete Inhalte nach deinem Klick", "eigene Verantwortung"],
             ["Panoramax-Instanzen, OpenStreetMap Foundation", "Bilder und Karten in Globetrotter (Play)", "eigene Verantwortung"],
             ["Meta Platforms Ireland Ltd.", "Statistiken der Facebook-Seite", "gemeinsame Verantwortung"],
             ["Behörden, Gerichte, Berater", "wenn gesetzlich erforderlich oder zur Rechtsverfolgung", "eigene Verantwortung"],

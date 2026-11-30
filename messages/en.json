@@ -254,6 +254,53 @@
       "generic": "Sign-in failed ({code})."
     }
   },
+  "teamspeak": {
+    "treeLabel": "Channels and users on the TeamSpeak server",
+    "live": "Live",
+    "online": "{count, plural, =0 {Nobody online} one {# user online} other {# users online}}",
+    "onlineOf": "{online} / {max} online",
+    "updated": "As of {time}",
+    "stale": "The server is not answering right now – as of {time}",
+    "unavailable": "The channel overview is unavailable right now. You can still connect.",
+    "loading": "Loading channels …",
+    "empty": "Nobody is here right now – be the first!",
+    "connect": "Connect",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "address": "Address",
+    "join": "Join",
+    "joinChannel": "Join channel “{channel}”",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "info": {
+      "title": "Server",
+      "users": "Users",
+      "uptime": "Online for",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "version": "Version",
+      "howTitle": "How to join",
+      "step1": "Install <link>TeamSpeak</link> (free, for PC, Mac and phone).",
+      "step2": "Click “Connect” – or enter the address <address></address> in TeamSpeak.",
+      "step3": "Find a channel, jump in, start talking.",
+      "download": "Download TeamSpeak"
+    },
+    "flags": {
+      "talking": "Talking",
+      "away": "Away",
+      "inputMuted": "Microphone muted",
+      "outputMuted": "Speakers muted",
+      "commander": "Channel Commander",
+      "priority": "Priority Speaker",
+      "recording": "Recording",
+      "default": "Default channel",
+      "password": "Password protected",
+      "full": "Channel is full",
+      "moderated": "Moderated channel",
+      "music": "Music channel",
+      "clients": "{count, plural, one {# user} other {# users}}"
+    }
+  },
   "embeds": {
     "notice": "This section embeds content from {provider}. Loading it sends data such as your IP address to {provider}, and {provider} may set cookies. Learn more in the <link>privacy policy</link>.",
     "load": "Load {provider}",

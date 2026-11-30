@@ -6,12 +6,11 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 
-export type EmbedProvider = "twitch" | "discord" | "tsviewer";
+export type EmbedProvider = "twitch" | "discord";
 
 const PROVIDER_NAMES: Record<EmbedProvider, string> = {
   twitch: "Twitch",
   discord: "Discord",
-  tsviewer: "TSViewer",
 };
 
 const STORAGE_KEY = "tretu-embeds";

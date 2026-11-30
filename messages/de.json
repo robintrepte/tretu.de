@@ -254,6 +254,53 @@
       "generic": "Anmeldung fehlgeschlagen ({code})."
     }
   },
+  "teamspeak": {
+    "treeLabel": "Kanäle und Nutzer auf dem TeamSpeak-Server",
+    "live": "Live",
+    "online": "{count, plural, =0 {Niemand online} one {# Nutzer online} other {# Nutzer online}}",
+    "onlineOf": "{online} / {max} online",
+    "updated": "Stand {time}",
+    "stale": "Server antwortet gerade nicht – Stand {time}",
+    "unavailable": "Die Kanalübersicht ist gerade nicht erreichbar. Verbinden kannst du dich trotzdem.",
+    "loading": "Kanäle werden geladen …",
+    "empty": "Gerade ist niemand da – sei der Erste!",
+    "connect": "Verbinden",
+    "copy": "Adresse kopieren",
+    "copied": "Kopiert",
+    "address": "Adresse",
+    "join": "Beitreten",
+    "joinChannel": "Kanal „{channel}“ beitreten",
+    "expand": "Ausklappen",
+    "collapse": "Einklappen",
+    "info": {
+      "title": "Server",
+      "users": "Nutzer",
+      "uptime": "Online seit",
+      "days": "{count, plural, one {# Tag} other {# Tagen}}",
+      "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+      "version": "Version",
+      "howTitle": "So kommst du rein",
+      "step1": "<link>TeamSpeak</link> installieren (kostenlos, für PC, Mac und Handy).",
+      "step2": "Auf „Verbinden“ klicken – oder in TeamSpeak die Adresse <address></address> eingeben.",
+      "step3": "Kanal suchen, reinklicken, losquatschen.",
+      "download": "TeamSpeak herunterladen"
+    },
+    "flags": {
+      "talking": "Spricht",
+      "away": "Abwesend",
+      "inputMuted": "Mikrofon stumm",
+      "outputMuted": "Lautsprecher stumm",
+      "commander": "Channel Commander",
+      "priority": "Priority Speaker",
+      "recording": "Nimmt auf",
+      "default": "Standardkanal",
+      "password": "Mit Passwort geschützt",
+      "full": "Kanal ist voll",
+      "moderated": "Moderierter Kanal",
+      "music": "Musikkanal",
+      "clients": "{count, plural, one {# Nutzer} other {# Nutzer}}"
+    }
+  },
   "embeds": {
     "notice": "Hier wird ein Inhalt von {provider} eingebunden. Beim Laden überträgt dein Browser Daten wie deine IP-Adresse an {provider}, und {provider} kann Cookies setzen. Mehr dazu in der <link>Datenschutzerklärung</link>.",
     "load": "{provider} laden",

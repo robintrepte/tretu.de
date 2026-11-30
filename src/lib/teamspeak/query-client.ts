@@ -51,7 +51,8 @@ function parseKeyValueLine(line: string): TsQueryClientRow {
 }
 
 function parseResponseBlocks(raw: string): { blocks: TsQueryClientRow[]; error: TsQueryClientRow | null } {
-  const lines = raw.split("\n").map((l) => l.replace(/\r$/, ""));
+  // ServerQuery ends lines with "\n\r", so the "\r" starts the next line; values never hold a raw "\r" (it is escaped).
+  const lines = raw.split("\n").map((l) => l.replace(/\r/g, ""));
   const blocks: TsQueryClientRow[] = [];
   let error: TsQueryClientRow | null = null;
   let current: string[] = [];
@@ -256,6 +257,12 @@ export class TeamSpeakQueryClient {
     return channels;
   }
 
+  /** Run a read-only list command with switches (e.g. `channellist -topic -flags`) and return its rows. */
+  async list(commandLine: string): Promise<TsQueryClientRow[]> {
+    const { blocks } = await this.execCommand(commandLine);
+    return blocks;
+  }
+
   async serverGroupAddClient(serverGroupId: number, clientDatabaseId: number): Promise<void> {
     await this.exec("servergroupaddclient", {
       sgid: String(serverGroupId),
@@ -322,7 +329,8 @@ export class TeamSpeakQueryClient {
       this.socket!.write(line, (err) => (err ? reject(err) : resolve()));
     });
 
-    const raw = await this.readUntil((chunk) => /error id=\d+/i.test(chunk));
+    // Wait for the whole status line, so its tail (" msg=ok") does not leak into the next command's answer.
+    const raw = await this.readUntil((chunk) => /error id=\d+[^\n]*\n/i.test(chunk));
     const parsed = parseResponseBlocks(raw);
     const errorId = Number(parsed.error?.id ?? parsed.error?.["error"] ?? -1);
     if (!Number.isFinite(errorId) || errorId !== 0) {

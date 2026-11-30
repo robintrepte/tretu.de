@@ -21,7 +21,7 @@ export const OPERATOR = {
 } as const;
 
 /** "Stand" of all three legal documents. Update together with the texts. */
-export const LEGAL_UPDATED = { de: "2. November 2026", en: "2 November 2026" } as const;
+export const LEGAL_UPDATED = { de: "30. November 2026", en: "30 November 2026" } as const;
 
 export const SERVICES = {
   hub: "tretu.de",
