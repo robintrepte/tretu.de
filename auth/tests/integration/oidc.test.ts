@@ -210,6 +210,23 @@ describe("public loopback client (hollowmere)", () => {
   })
 })
 
+describe("public client with only a loopback redirect (clumsy-cove)", () => {
+  it("exchanges the code without a secret; the RS256 ID token carries the nonce", async () => {
+    const user = await registerVerifiedUser("cove")
+    const config = await discover("clumsy-cove", oidc.None())
+    const redirect = "http://127.0.0.1:49731/callback"
+    const flow = startAuthorization(config, redirect, { scope: "openid profile" })
+    const callback = new URL((await request(user.jar, await flow.url())).headers.get("location")!)
+    expect(callback.origin + callback.pathname).toBe(redirect)
+    const tokens = await oidc.authorizationCodeGrant(config, callback, { pkceCodeVerifier: flow.verifier, expectedState: flow.state, expectedNonce: flow.nonce, idTokenExpected: true })
+    expect(tokens.refresh_token).toBeUndefined()
+    expect(decodeProtectedHeader(tokens.id_token!).alg).toBe("RS256")
+    const { payload } = await jwtVerify(tokens.id_token!, createRemoteJWKSet(new URL(config.serverMetadata().jwks_uri!)), { issuer: ISSUER, audience: "clumsy-cove" })
+    expect(payload).toMatchObject({ sub: user.id, nonce: flow.nonce, preferred_username: user.username, name: user.name })
+    expect(payload.email).toBeUndefined()
+  })
+})
+
 describe("admins", () => {
   it("must turn on 2FA before an app gets a code", async () => {
     const user = await registerVerifiedUser("admin")

@@ -24,6 +24,7 @@ test("targets default to the contract's seven services", () => {
       ["hollowmere", "Hollowmere", "hollowmere.tretu.de", "https://hollowmere.tretu.de/api/health"],
       ["mc-dashboard", "Minecraft-Dashboard", "mc.tretu.de", "https://mc.tretu.de/api/health"],
       ["city", "Tretu City", "city.tretu.de", "https://city.tretu.de/api/health"],
+      ["clumsycove", "Clumsy Cove", "cove.tretu.de", "https://cove.tretu.de/api/health"],
     ]
   );
 });
@@ -44,7 +45,7 @@ test("targets from TRETU_STATUS_TARGETS_JSON: custom list, [] = off, invalid = d
   for (const bad of ["{", '[{"id":"Saga!","url":"https://x"}]', '[{"id":"a","url":"ftp://x"}]', '[{"id":"a","url":"https://x"},{"id":"a","url":"https://y"}]']) {
     const parsed = parseStatusTargets(bad);
     assert.ok(parsed.error, bad);
-    assert.equal(parsed.targets.length, 7, bad);
+    assert.equal(parsed.targets.length, 8, bad);
   }
 });
 
@@ -163,7 +164,7 @@ test("target options: excludeFromOverall and maintenance (true or a note, option
   for (const bad of [{ maintenance: "" }, { maintenance: 1 }, { until: "nächsten Freitag", maintenance: true }, { until: "2026-11-05T18:00:00", maintenance: true }, { excludeFromOverall: "yes" }]) {
     const parsed = parseStatusTargets(JSON.stringify([{ id: "saga", url: "https://saga.tretu.de/api/health", ...bad }]));
     assert.ok(parsed.error, JSON.stringify(bad));
-    assert.equal(parsed.targets.length, 7, "invalid config falls back to the defaults");
+    assert.equal(parsed.targets.length, 8, "invalid config falls back to the defaults");
   }
 });
 

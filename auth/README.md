@@ -73,13 +73,16 @@ the database at boot and by `npm run clients:sync` (removed clients are disabled
   "play":         { "type": "confidential", "secret": "…", "name": "Play",      "redirectUris": ["https://play.tretu.de/api/auth/oauth2/callback/tretu"] },
   "mc-dashboard": { "type": "confidential", "secret": "…", "name": "Minecraft", "redirectUris": ["https://mc.tretu.de/auth/callback"] },
   "city":         { "type": "confidential", "secret": "…", "name": "Tretu City", "redirectUris": ["https://city.tretu.de/auth/callback"] },
-  "hollowmere":   { "type": "public",                      "name": "Hollowmere","redirectUris": ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"] }
+  "hollowmere":   { "type": "public",                      "name": "Hollowmere","redirectUris": ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"] },
+  "clumsy-cove":  { "type": "public",                      "name": "Clumsy Cove", "redirectUris": ["http://127.0.0.1/callback"], "postLogoutRedirectUris": ["https://cove.tretu.de/"] }
 }
 ```
 
 - `secret`: 16+ characters (use `openssl rand -base64 32`), only for confidential clients; stored as SHA-256.
 - Loopback redirect URIs (`http://127.0.0.1/...`, `http://localhost/...`) accept **any port** (RFC 8252 §7.3);
   everything else must match exactly, and plain http is only allowed on loopback hosts.
+- Public clients send `client_id` + `code_verifier` to the token endpoint. Discovery does not list `none` in
+  `token_endpoint_auth_methods_supported` (the plugin only does so with open client registration); it works anyway.
 - `postLogoutRedirectUris` (optional): where RP-initiated logout may return; defaults to the origin root of
   each redirect URI (e.g. `https://saga.tretu.de/`).
 - `firstParty` (default `true`): skip the consent screen. For local development add `http://localhost:<port>/…`

@@ -21,8 +21,10 @@ import done before any app's Tretu-only version is opened to members (`deploy/GO
 | Hollowmere web + Nakama | hollowmere.tretu.de | hollowmere | hollowmere-nakama | 7350 (console 7351, localhost) | nakama |
 | Minecraft dashboard | mc.tretu.de | tretu-minecraft/dashboard | mc-dashboard | 8130 | mc_dashboard |
 | Tretu City | city.tretu.de | city.tretu.de | city.tretu.de | 3060 | city |
+| Clumsy Cove service | cove.tretu.de | spiel (`Server/vermittlung`) | – (another machine) | – | – |
 
-One Postgres server on the same machine, one database per app. Every repo ships:
+One Postgres server on the same machine, one database per app. Clumsy Cove's service is the exception: it runs on another
+machine with its own web server and SQLite and reaches the Tretu services only over https. Every other repo ships:
 - `ecosystem.config.cjs` (PM2) using the names/ports above,
 - `deploy/nginx/<host>.conf` (TLS via certbot, `proxy_pass http://127.0.0.1:<port>`, websocket upgrade headers where needed),
 - a `DEPLOY.md` (or section) with the same steps: `git pull` → `npm ci` → migrate → `npm run build` → `pm2 reload ecosystem.config.cjs --update-env`.
@@ -40,13 +42,13 @@ Local dev/test Postgres (already running in the build container): `postgres://po
 |---|---|---|
 | `TRETU_AUTH_ISSUER` | `https://auth.tretu.de` | all OIDC clients |
 | `TRETU_AUTH_CLIENT_ID` | `saga` | all OIDC clients |
-| `TRETU_AUTH_CLIENT_SECRET` | random | confidential clients (not Hollowmere) |
+| `TRETU_AUTH_CLIENT_SECRET` | random | confidential clients (not Hollowmere, Clumsy Cove) |
 | `TRETU_PLATFORM_URL` | `https://tretu.de` | apps calling the platform API |
 | `TRETU_APP_ID` | `saga` | apps signing requests |
 | `TRETU_APP_SECRET` | random, 32+ bytes | apps signing requests / verifying webhooks |
 | `TRETU_LEGAL_URL` | `https://tretu.de` (default) | footer links |
 
-App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `city`.
+App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `city`, `clumsycove` (its login client is `clumsy-cove`).
 
 ## 2. Identity: auth.tretu.de (OIDC provider)
 
@@ -72,6 +74,7 @@ App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `cit
 | mc-dashboard | confidential | `https://mc.tretu.de/auth/callback` |
 | city | confidential | `https://city.tretu.de/auth/callback` |
 | hollowmere | public (PKCE only) | `https://hollowmere.tretu.de/auth/callback`, `http://127.0.0.1/callback` (loopback: any port allowed, RFC 8252 §7.3) |
+| clumsy-cove | public (PKCE only) | `http://127.0.0.1/callback` (loopback, any port; no https address, so no CORS origin) |
 
   (Local dev: each client may additionally allow `http://localhost:<its port>/...` equivalents — configured by env in auth, never hard-coded in prod.)
 - Better Auth apps use the `genericOAuth` plugin with `providerId: "tretu"`, `discoveryUrl: ${TRETU_AUTH_ISSUER}/.well-known/openid-configuration`, `pkce: true`, scopes above → callback path `/api/auth/oauth2/callback/tretu`.
@@ -167,7 +170,7 @@ GET /api/v1/wallet/user-sub-1 (empty body, sha256 = e3b0c44298fc1c149afbf4c8996f
 signature = v1=2b0726b5f46af3137ecc0e51e27183533e357d620e2ab128fd7165610bc9ca6f
 ```
 
-Platform config (on tretu.de and auth.tretu.de): `TRETU_APPS_JSON` = `{"saga":{"secret":"…","webhook":"https://saga.tretu.de/api/tretu/webhook"},"play":{…},"hollowmere":{"secret":"…"},"mc-dashboard":{…},"city":{"secret":"…","webhook":"https://city.tretu.de/api/tretu/webhook"},"auth":{"secret":"…"},"tretu-web":{"secret":"…"}}`. `webhook` optional.
+Platform config (on tretu.de and auth.tretu.de): `TRETU_APPS_JSON` = `{"saga":{"secret":"…","webhook":"https://saga.tretu.de/api/tretu/webhook"},"play":{…},"hollowmere":{"secret":"…"},"mc-dashboard":{…},"city":{"secret":"…","webhook":"https://city.tretu.de/api/tretu/webhook"},"clumsycove":{"secret":"…","webhook":"https://cove.tretu.de/api/tretu/webhook"},"auth":{"secret":"…"},"tretu-web":{"secret":"…"}}`. `webhook` optional.
 
 Clients: timeout 5 s, never block a user-facing request on the platform for longer; failures are logged and swallowed (events) or surfaced as a friendly error (wallet spend). Events SHOULD be sent fire-and-forget with a small in-process retry (or an outbox table if the app already has a job runner).
 
@@ -204,6 +207,13 @@ Stat keys the apps emit (baseline; apps may add more, prefixed with their id):
   count only beyond what a city had when it was loaded or uploaded, and never in sandbox cities. City also uses
   presence, friends and invites (§5) and takes webhooks at `https://city.tretu.de/api/tretu/webhook` (`user.updated`,
   `user.deleted`).
+- clumsycove: `stat.increment` `clumsycove.playtime.minutes` (at most the time that really passed);
+  `achievement.unlocked` `clumsycove.first-delivery`, `clumsycove.first-vehicle`, `clumsycove.island-2` … `island-5`,
+  `clumsycove.rocket-launch` (once per account). Only for players who sign in and share their stats. The game holds no
+  secret: its service at cove.tretu.de signs every call. The values come from the player's PC and can be faked, so
+  nothing of value (Tretu-Credits, badge XP) may depend on them, and it sends no `game.finished`. It also uses
+  presence, friends and invites (§5, join links `https://cove.tretu.de/r/<code>`) and takes webhooks at
+  `https://cove.tretu.de/api/tretu/webhook` (`user.updated`, `user.deleted`).
 - platform itself: `tretu.friends`, `tretu.apps.used`.
 
 Webhooks the platform sends to apps (to `TRETU_APPS_JSON[app].webhook`, convention path `/api/tretu/webhook`, signed §3, retries with backoff up to 24 h, same envelope with `app:"platform"`):

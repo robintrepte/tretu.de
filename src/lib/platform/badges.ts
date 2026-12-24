@@ -15,7 +15,7 @@ export type BadgeRule =
   /** Tretu-Konto created on or before TRETU_EARLY_SUPPORTER_UNTIL (default 2027-03-31). */
   | { type: "earlySupporter" };
 
-export type BadgeCategory = "play" | "saga" | "hollowmere" | "minecraft" | "city" | "community";
+export type BadgeCategory = "play" | "saga" | "hollowmere" | "minecraft" | "city" | "clumsycove" | "community";
 
 export type BadgeDefinition = {
   key: string;
@@ -293,6 +293,77 @@ export const BADGES: readonly BadgeDefinition[] = [
     xp: 400,
     credits: 100,
     rule: { type: "achievement", key: "city.population.100k" },
+  },
+  // Clumsy Cove: reported by the player's PC, so it can be faked. Decoration only: never add credits or XP here.
+  {
+    key: "clumsycove.playtime-1h",
+    category: "clumsycove",
+    title: { de: "Nasse Füße", en: "Wet Feet" },
+    description: { de: "Spiele eine Stunde Clumsy Cove.", en: "Play Clumsy Cove for one hour." },
+    icon: "Waves",
+    xp: 0,
+    credits: 0,
+    rule: { type: "stat", key: "clumsycove.playtime.minutes", gte: 60 },
+  },
+  {
+    key: "clumsycove.playtime-10h",
+    category: "clumsycove",
+    title: { de: "Inselkoller", en: "Island Fever" },
+    description: { de: "Spiele 10 Stunden Clumsy Cove.", en: "Play Clumsy Cove for 10 hours." },
+    icon: "TreePalm",
+    xp: 0,
+    credits: 0,
+    rule: { type: "stat", key: "clumsycove.playtime.minutes", gte: 600 },
+  },
+  {
+    key: "clumsycove.first-delivery",
+    category: "clumsycove",
+    title: { de: "Fast heil angekommen", en: "Mostly Intact" },
+    description: { de: "Liefere in Clumsy Cove deine erste Ware ab.", en: "Make your first delivery in Clumsy Cove." },
+    icon: "Package",
+    xp: 0,
+    credits: 0,
+    rule: { type: "achievement", key: "clumsycove.first-delivery" },
+  },
+  {
+    key: "clumsycove.first-vehicle",
+    category: "clumsycove",
+    title: { de: "Führerschein? Welcher?", en: "Licence? What Licence?" },
+    description: { de: "Hol dir in Clumsy Cove dein erstes Fahrzeug.", en: "Get your first vehicle in Clumsy Cove." },
+    icon: "CarFront",
+    xp: 0,
+    credits: 0,
+    rule: { type: "achievement", key: "clumsycove.first-vehicle" },
+  },
+  {
+    key: "clumsycove.island-2",
+    category: "clumsycove",
+    title: { de: "Neues Ufer, neues Chaos", en: "New Shore, Same Chaos" },
+    description: { de: "Erreiche in Clumsy Cove die zweite Insel.", en: "Reach the second island in Clumsy Cove." },
+    icon: "Sailboat",
+    xp: 0,
+    credits: 0,
+    rule: { type: "achievement", key: "clumsycove.island-2" },
+  },
+  {
+    key: "clumsycove.island-5",
+    category: "clumsycove",
+    title: { de: "Inselsammler", en: "Island Collector" },
+    description: { de: "Erreiche in Clumsy Cove die fünfte Insel.", en: "Reach the fifth island in Clumsy Cove." },
+    icon: "Map",
+    xp: 0,
+    credits: 0,
+    rule: { type: "achievement", key: "clumsycove.island-5" },
+  },
+  {
+    key: "clumsycove.rocket-launch",
+    category: "clumsycove",
+    title: { de: "Leuchtturm hebt ab", en: "Lighthouse Lift-Off" },
+    description: { de: "Starte in Clumsy Cove die Leuchtturm-Rakete.", en: "Launch the lighthouse rocket in Clumsy Cove." },
+    icon: "TowerControl",
+    xp: 0,
+    credits: 0,
+    rule: { type: "achievement", key: "clumsycove.rocket-launch" },
   },
   // Community (cross-app)
   {

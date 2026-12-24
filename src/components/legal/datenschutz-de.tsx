@@ -12,7 +12,7 @@ export const DATENSCHUTZ_TOC_DE = [
   { id: "einbindungen", title: "Eingebettete Inhalte Dritter" },
   { id: "saga", title: "Saga" },
   { id: "play", title: "Tretu Play" },
-  { id: "hollowmere", title: "Hollowmere" },
+  { id: "hollowmere", title: "Hollowmere und Clumsy Cove" },
   { id: "minecraft", title: "Minecraft-Server und Dashboard" },
   { id: "teamspeak-discord", title: "TeamSpeak, Discord und soziale Netzwerke" },
   { id: "game-server", title: "Game-Server-Dashboard (Team)" },
@@ -57,6 +57,7 @@ export function DatenschutzDe() {
           <li>das KI-Rollenspiel Saga unter {SERVICES.saga},</li>
           <li>die Browser-Spielesammlung Tretu Play unter {SERVICES.play},</li>
           <li>das Spiel Hollowmere (Website {SERVICES.hollowmere}, Web-Version und Desktop-Apps),</li>
+          <li>das Desktop-Spiel Clumsy Cove und seinen Online-Dienst unter {SERVICES.cove},</li>
           <li>den Tretu-Minecraft-Server und sein Dashboard unter {SERVICES.minecraft},</li>
           <li>die Statusseite unserer Dienste ({SERVICES.status}),</li>
           <li>unsere Community-Server auf TeamSpeak und Discord sowie unsere Profile in sozialen Netzwerken.</li>
@@ -232,7 +233,7 @@ export function DatenschutzDe() {
         </Sub>
         <Sub title="Anmeldung bei unseren Diensten">
           <P>
-            Alle Tretu-Dienste ({SERVICES.hub}, Saga, Tretu Play, Hollowmere und das Minecraft-Dashboard) melden dich
+            Alle Tretu-Dienste ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove und das Minecraft-Dashboard) melden dich
             ausschließlich über „Mit Tretu-Konto anmelden“ an; eigene Passwörter oder Anmeldungen über Discord, Google oder Apple
             gibt es in den Diensten nicht mehr. Bei der Anmeldung übermittelt das Tretu-Konto dem jeweiligen Dienst per OpenID
             Connect deine Tretu-ID, Benutzername, Anzeigename, Profilbild, E-Mail-Adresse samt Bestätigungsstatus, Sprache, Rollen,
@@ -490,7 +491,7 @@ export function DatenschutzDe() {
         </Sub>
       </Section>
 
-      <Section id="hollowmere" title="11. Hollowmere">
+      <Section id="hollowmere" title="11. Hollowmere und Clumsy Cove">
         <P>
           Hollowmere ist ein Spiel für Browser und Desktop. Website ({SERVICES.hollowmere}) und Spielserver betreiben wir auf
           unserem Server in Deutschland; als Spielserver nutzen wir die Open-Source-Software Nakama, die wir selbst betreiben.
@@ -534,6 +535,37 @@ export function DatenschutzDe() {
           die dabei anfallenden Daten in eigener Verantwortung. Cloud-Speicherstände bleiben, bis du den Hof im Spiel löschst oder
           wir das Konto löschen.
         </P>
+        <Sub title="Clumsy Cove">
+          <P>
+            Clumsy Cove ist ein Desktop-Spiel. Ein Tretu-Konto ist freiwillig: Allein, im lokalen Netz und per Direktbeitritt
+            spielst du ohne Konto und ohne unseren Online-Dienst ({SERVICES.cove}). Meldest du dich an, verarbeitet der Dienst:
+          </P>
+          <UL>
+            <li>
+              Konto: Tretu-ID, Benutzername, Anzeigename, Profilbild, den Namen deines Geräts und eine Sitzung (höchstens 30 Tage,
+              nur als Prüfsumme gespeichert).
+            </li>
+            <li>
+              Freunde und Runden: deine Freundesliste, Anfragen und Einladungen von {SERVICES.hub} (Abschnitt 7) sowie Name, Code
+              und Teilnehmer offener Runden, solange sie bestehen. Der Gastgeber einer Runde erhält Tretu-ID, Benutzernamen und
+              Anzeigenamen der Mitspieler.
+            </li>
+            <li>
+              Online-Status sowie Spielzeit und Erfolge: gehen an dein Profil auf {SERVICES.hub} (Abschnitt 7). Beides kannst du im
+              Spiel getrennt abschalten.
+            </li>
+            <li>
+              IP-Adresse: Bei Internet-Runden leitet unser Server die Spieldaten zwischen Gastgeber und Mitspielern weiter und
+              verarbeitet dafür deine IP-Adresse, solange die Verbindung besteht; die Mitspieler sehen sie nicht. Beim
+              Direktbeitritt sind Gastgeber und Mitspieler ohne unseren Server verbunden: Dabei erfährt der Gastgeber deine
+              IP-Adresse und du seine. Die Spieldaten sind auf dem Weg nicht zusätzlich verschlüsselt.
+            </li>
+          </UL>
+          <P>
+            Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Löschst du dein Tretu-Konto,
+            löscht der Dienst alle Daten dazu.
+          </P>
+        </Sub>
       </Section>
 
       <Section id="minecraft" title="12. Minecraft-Server und Dashboard">

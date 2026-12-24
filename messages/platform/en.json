@@ -38,6 +38,7 @@
     "mc-dashboard": "Minecraft",
     "minecraft": "Minecraft",
     "city": "Tretu City",
+    "clumsycove": "Clumsy Cove",
     "tretu-web": "tretu.de",
     "auth": "Tretu account",
     "platform": "Tretu"
@@ -98,6 +99,11 @@
         "grown": "Buildings grown",
         "roads": "Roads built",
         "km": "{km} km"
+      },
+      "clumsycove": {
+        "playtime": "Playtime",
+        "hours": "{hours, plural, one {# hour} other {# hours}}",
+        "milestones": "Milestones"
       }
     },
     "linkedTitle": "Linked accounts",
@@ -207,7 +213,7 @@
   "badges": {
     "metaTitle": "Badges",
     "title": "Badges",
-    "intro": "Collect badges across all Tretu apps. Each badge gives XP and Tretu Credits once.",
+    "intro": "Collect badges across all Tretu apps. Most badges give XP and Tretu Credits once.",
     "earnedCount": "{earned} of {total} earned",
     "earned": "Earned",
     "locked": "Not earned yet",
@@ -220,6 +226,7 @@
       "hollowmere": "Hollowmere",
       "minecraft": "Minecraft",
       "city": "Tretu City",
+      "clumsycove": "Clumsy Cove",
       "community": "Community"
     }
   },

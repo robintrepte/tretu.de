@@ -39,6 +39,12 @@ export const CLIENTS = {
     name: "Hollowmere",
     redirectUris: ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"],
   },
+  "clumsy-cove": {
+    type: "public",
+    name: "Clumsy Cove",
+    redirectUris: ["http://127.0.0.1/callback"],
+    postLogoutRedirectUris: ["https://cove.tretu.de/"],
+  },
 }
 
 export function appEnv(): Record<string, string> {

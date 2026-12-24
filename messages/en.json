@@ -89,7 +89,7 @@
     },
     "datenschutz": {
       "title": "Privacy policy",
-      "description": "Privacy policy for tretu.de and all Tretu services: Tretu account, Saga, Play, Hollowmere, Minecraft, TeamSpeak and Discord."
+      "description": "Privacy policy for tretu.de and all Tretu services: Tretu account, Saga, Play, Hollowmere, Clumsy Cove, Minecraft, TeamSpeak and Discord."
     },
     "agb": {
       "title": "Terms",
@@ -101,7 +101,7 @@
     },
     "status": {
       "title": "Status",
-      "description": "Current status of every Tretu service: website, Tretu account, Saga, Play, Hollowmere, the Minecraft dashboard and Tretu City, with availability over the last 24 hours and 90 days."
+      "description": "Current status of every Tretu service: website, Tretu account, Saga, Play, Hollowmere, the Minecraft dashboard, Tretu City and Clumsy Cove, with availability over the last 24 hours and 90 days."
     }
   },
   "notFound": {

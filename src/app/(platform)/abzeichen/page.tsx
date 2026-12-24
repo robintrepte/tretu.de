@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ title: t("badges.metaTitle"), description: t("badges.intro"), path: "/abzeichen" });
 }
 
-const CATEGORIES: BadgeCategory[] = ["community", "play", "saga", "hollowmere", "minecraft", "city"];
+const CATEGORIES: BadgeCategory[] = ["community", "play", "saga", "hollowmere", "minecraft", "city", "clumsycove"];
 
 export default async function BadgesPage() {
   const ctx = await getPageContext();
@@ -83,9 +83,11 @@ export default async function BadgesPage() {
                     <div className="min-w-0 flex-1 space-y-1">
                       <h3 className="font-semibold leading-tight">{badge.title[locale]}</h3>
                       <p className="text-sm text-muted-foreground">{badge.description[locale]}</p>
-                      <p className="text-xs font-medium text-[var(--tretu-accent)]">
-                        {t("badges.reward", { xp: badge.xp, credits: badge.credits })}
-                      </p>
+                      {badge.xp + badge.credits > 0 ? (
+                        <p className="text-xs font-medium text-[var(--tretu-accent)]">
+                          {t("badges.reward", { xp: badge.xp, credits: badge.credits })}
+                        </p>
+                      ) : null}
                       {earnedAt ? (
                         <p className="text-xs text-emerald-700 dark:text-emerald-400">
                           {t("badges.earned")} · {formatDate(locale, earnedAt)}
