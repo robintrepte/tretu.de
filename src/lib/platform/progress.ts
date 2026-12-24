@@ -202,7 +202,7 @@ export async function awardBadge(
     app: PLATFORM_APP,
     type: "badge",
     title: translate(locale, "notificationTexts.badgeTitle", { badge: title }),
-    body: translate(locale, "notificationTexts.badgeBody", { xp: badge.xp, credits: badge.credits }),
+    body: badge.xp + badge.credits > 0 ? translate(locale, "notificationTexts.badgeBody", { xp: badge.xp, credits: badge.credits }) : null,
     url: "/abzeichen",
     icon: badge.icon,
     now: options.now,

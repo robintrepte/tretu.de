@@ -21,7 +21,7 @@ export const OPERATOR = {
 } as const;
 
 /** "Stand" of all three legal documents. Update together with the texts. */
-export const LEGAL_UPDATED = { de: "30. November 2026", en: "30 November 2026" } as const;
+export const LEGAL_UPDATED = { de: "24. Dezember 2026", en: "24 December 2026" } as const;
 
 export const SERVICES = {
   hub: "tretu.de",
@@ -29,6 +29,7 @@ export const SERVICES = {
   saga: "saga.tretu.de",
   play: "play.tretu.de",
   hollowmere: "hollowmere.tretu.de",
+  cove: "cove.tretu.de",
   minecraft: "mc.tretu.de",
   /** Public status page of all services (part of tretu.de). */
   status: "tretu.de/status",

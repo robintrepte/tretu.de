@@ -38,6 +38,7 @@
     "mc-dashboard": "Minecraft",
     "minecraft": "Minecraft",
     "city": "Tretu City",
+    "clumsycove": "Clumsy Cove",
     "tretu-web": "tretu.de",
     "auth": "Tretu-Konto",
     "platform": "Tretu"
@@ -98,6 +99,11 @@
         "grown": "Gebäude gewachsen",
         "roads": "Straßen gebaut",
         "km": "{km} km"
+      },
+      "clumsycove": {
+        "playtime": "Spielzeit",
+        "hours": "{hours, plural, one {# Stunde} other {# Stunden}}",
+        "milestones": "Meilensteine"
       }
     },
     "linkedTitle": "Verknüpfte Konten",
@@ -207,7 +213,7 @@
   "badges": {
     "metaTitle": "Abzeichen",
     "title": "Abzeichen",
-    "intro": "Sammle Abzeichen in allen Tretu-Apps. Jedes Abzeichen bringt einmalig XP und Tretu-Credits.",
+    "intro": "Sammle Abzeichen in allen Tretu-Apps. Die meisten Abzeichen bringen einmalig XP und Tretu-Credits.",
     "earnedCount": "{earned} von {total} verdient",
     "earned": "Verdient",
     "locked": "Noch nicht verdient",
@@ -220,6 +226,7 @@
       "hollowmere": "Hollowmere",
       "minecraft": "Minecraft",
       "city": "Tretu City",
+      "clumsycove": "Clumsy Cove",
       "community": "Community"
     }
   },

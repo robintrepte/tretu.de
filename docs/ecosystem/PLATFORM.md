@@ -64,7 +64,7 @@ avatar only. Owners without Steam see "Steam verbinden" (→ Mein Konto) when `T
 - XP (app XP capped per user, app and Europe/Berlin day; badge XP uncapped): game played 10, win +15,
   `completed` +40, achievement 25; stats: `saga.turns` 2/turn, `saga.worlds.created` 10,
   `saga.characters.created` 10, `hollowmere.creatures.befriended` 15, `hollowmere.days.played` 10,
-  `minecraft.playtime.minutes` and `city.playtime.minutes` 1 XP per 5 min (computed on the running total, no rounding
+  `minecraft.playtime.minutes`, `city.playtime.minutes` and `clumsycove.playtime.minutes` 1 XP per 5 min (computed on the running total, no rounding
   loss).
 - Level curve: level L → L+1 costs 100·L XP; total for level L = 50·L·(L−1) (L2 100, L5 1000, L10 4500).
   A higher level emits `level.up {level}` and a `level` notification.
@@ -140,6 +140,13 @@ Sign rules: `spend` must be negative, `adjust` may be negative, all other kinds 
 | `city.roads-100km` | Verkehrsplaner / Traffic Planner | `city.roads.km` ≥ 100 | Signpost | 200 | 50 |
 | `city.population-50k` | Fünfzigtausend / Fifty Thousand | achievement `city.population.50k` | UsersRound | 250 | 60 |
 | `city.population-100k` | Megastadt / Megacity | achievement `city.population.100k` | Castle | 400 | 100 |
+| `clumsycove.playtime-1h` | Nasse Füße / Wet Feet | `clumsycove.playtime.minutes` ≥ 60 | Waves | 0 | 0 |
+| `clumsycove.playtime-10h` | Inselkoller / Island Fever | `clumsycove.playtime.minutes` ≥ 600 | TreePalm | 0 | 0 |
+| `clumsycove.first-delivery` | Fast heil angekommen / Mostly Intact | achievement `clumsycove.first-delivery` | Package | 0 | 0 |
+| `clumsycove.first-vehicle` | Führerschein? Welcher? / Licence? What Licence? | achievement `clumsycove.first-vehicle` | CarFront | 0 | 0 |
+| `clumsycove.island-2` | Neues Ufer, neues Chaos / New Shore, Same Chaos | achievement `clumsycove.island-2` | Sailboat | 0 | 0 |
+| `clumsycove.island-5` | Inselsammler / Island Collector | achievement `clumsycove.island-5` | Map | 0 | 0 |
+| `clumsycove.rocket-launch` | Leuchtturm hebt ab / Lighthouse Lift-Off | achievement `clumsycove.rocket-launch` | TowerControl | 0 | 0 |
 | `wins-10` | Siegesserie / Winning Streak | sum of `*.games.won` ≥ 10 | Medal | 100 | 25 |
 | `wins-50` | Champion / Champion | sum of `*.games.won` ≥ 50 | Crown | 250 | 50 |
 | `wins-250` | Legende / Legend | sum of `*.games.won` ≥ 250 | Gem | 500 | 100 |
@@ -148,6 +155,8 @@ Sign rules: `spend` must be negative, `adjust` may be negative, all other kinds 
 | `friends-10` | Gesellig / Sociable | `tretu.friends` ≥ 10 | Users | 100 | 25 |
 | `friends-25` | Netzwerker / Networker | `tretu.friends` ≥ 25 | Network | 200 | 50 |
 | `early-supporter` | Früher Unterstützer / Early Supporter | account created ≤ `TRETU_EARLY_SUPPORTER_UNTIL` | Rocket | 100 | 100 |
+
+Clumsy Cove's badges give nothing: their data comes from the player's PC and can be faked.
 
 ## Webhooks, jobs and the worker
 

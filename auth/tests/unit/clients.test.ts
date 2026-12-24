@@ -40,4 +40,12 @@ describe("TRETU_OAUTH_CLIENTS_JSON", () => {
     expect(postLogoutUris(saga!)).toEqual(["https://saga.tretu.de/"])
     expect(postLogoutUris(hm!)).toEqual(["https://hollowmere.tretu.de/", "http://127.0.0.1/"])
   })
+
+  it("accepts a desktop game with only a loopback redirect (clumsy-cove)", () => {
+    const [cove] = parseClientsJson(
+      JSON.stringify({ "clumsy-cove": { type: "public", redirectUris: ["http://127.0.0.1/callback"], postLogoutRedirectUris: ["https://cove.tretu.de/"] } })
+    )
+    expect(toClientRow(cove!)).toMatchObject({ clientSecret: null, tokenEndpointAuthMethod: "none", applicationType: "native", requirePKCE: true })
+    expect(postLogoutUris(cove!)).toEqual(["https://cove.tretu.de/"])
+  })
 })

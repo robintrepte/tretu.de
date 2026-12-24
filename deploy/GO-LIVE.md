@@ -13,6 +13,7 @@ Every step says how to check it and how to roll it back. Each app's own deploy d
 | Hollowmere (Nakama + web + MCP relay) | hollowmere.tretu.de, mcp.hollowmere.tretu.de | [hollowmere HOSTING.md](https://github.com/robintrepte/hollowmere/blob/main/HOSTING.md) |
 | Minecraft dashboard + map | mc.tretu.de, map.tretu.de | [tretu-minecraft README.md](https://github.com/robintrepte/tretu-minecraft/blob/main/README.md) |
 | Tretu City | city.tretu.de | [city.tretu.de DEPLOY.md](https://github.com/robintrepte/city.tretu.de/blob/main/DEPLOY.md) |
+| Clumsy Cove (service on another machine) | cove.tretu.de | step 7.7 |
 | Status page (part of tretu.de) | tretu.de/status | [DEPLOY.md](../DEPLOY.md#status-page-tretudestatus) |
 
 Tools used below (all in this repo, all tested in CI): `deploy/scripts/generate-secrets.mjs`,
@@ -92,7 +93,7 @@ node deploy/scripts/generate-secrets.mjs --out /root/tretu-secrets \
 ```
 
 - Writes `/root/tretu-secrets/` (mode 700, files 600): `tretu-web/.env.local`, `tretu-auth/.env`, `saga/.env`,
-  `play/.env`, `hollowmere/server.env` + `hollowmere/local.yml`, `mc-dashboard/.env`, `city/.env`,
+  `play/.env`, `hollowmere/server.env` + `hollowmere/local.yml`, `mc-dashboard/.env`, `city/.env`, `clumsycove/.env`,
   `postgres/roles.env` and the state file `tretu-secrets.json`. Nothing secret is printed.
 - Templates of all of them: [deploy/env/](env/). Values marked `external` (auth's Discord/Google/Apple OAuth apps, SES,
   OpenAI, Replicate, ElevenLabs, TMDB, TeamSpeak ServerQuery, Discord bots, status Discord webhook) are filled in by
@@ -234,7 +235,7 @@ Check: `oidc discovery PASS`, `oidc jwks PASS`; register a test account, `https:
 ### 7.3 Status page and alerts
 
 Nothing to install: `tretu-platform-worker` (started in 7.1) checks every service's `/api/health` once a minute and
-https://tretu.de/status shows the result. The generated `.env.local` already lists the seven services in
+https://tretu.de/status shows the result. The generated `.env.local` already lists the eight services in
 `TRETU_STATUS_TARGETS_JSON`, the Minecraft server (`TRETU_STATUS_MINECRAFT`) and the extra certificate hosts; the
 TeamSpeak row appears with `TS_QUERY_*` (or `TRETU_STATUS_TEAMSPEAK`). The webhook also gets certificate warnings
 (14 and 3 days before expiry). Optionally create a Discord webhook (channel settings → Integrations → Webhooks) and set
@@ -326,6 +327,33 @@ Check: `smoke.sh --only city`, `https://city.tretu.de/api/health` answers `"app"
 then `npm run smoke -- --webhook-test city --only webhook` (in `/srv/tretu`) PASSes, and time played in City shows up in
 the profile stats on tretu.de.
 **Rollback:** `pm2 stop city.tretu.de`, remove its nginx link; the extra client and database do no harm.
+
+### 7.7 Clumsy Cove on an ecosystem that is already live
+
+Clumsy Cove is a desktop game. Its service (cove.tretu.de) runs on **another machine** with its own web server and
+certificate: this server gets no checkout, database, PM2 entry or nginx file for it, only configuration.
+
+1. DNS: `cove` → the address of the **other** machine, not `$IP`.
+2. Deploy this release of tretu.de (7.1; badges and names are in the code). auth needs no new code.
+3. Secrets: run step 3 again with the same `--out` and the same `--import`s. New are only `clumsycove/.env`, the client
+   `clumsy-cove` in `tretu-auth/.env`, and `clumsycove` in `TRETU_APPS_JSON` (web and auth) and
+   `TRETU_STATUS_TARGETS_JSON`. If the live env files were edited by hand since, add just these entries to the live
+   values instead of replacing the files. Keep `<file>.before-cove`:
+   - `/srv/tretu/auth/.env`, `TRETU_OAUTH_CLIENTS_JSON`:
+     `"clumsy-cove":{"type":"public","name":"Clumsy Cove","redirectUris":["http://127.0.0.1/callback"],"postLogoutRedirectUris":["https://cove.tretu.de/"]}`
+   - `/srv/tretu/.env.local`, `TRETU_APPS_JSON` (and the same in `/srv/tretu/auth/.env`, to keep both lists equal):
+     `"clumsycove":{"secret":"<generated>","webhook":"https://cove.tretu.de/api/tretu/webhook"}`
+   - `/srv/tretu/.env.local`, `TRETU_STATUS_TARGETS_JSON`: `{"id":"clumsycove","url":"https://cove.tretu.de/api/health"}`
+     (until the service is up, add `"maintenance":true`)
+4. `pm2 reload ecosystem.config.cjs --update-env` in `/srv/tretu/auth` (clients are synced at boot), then in `/srv/tretu`
+   (web **and** worker).
+5. Bring `clumsycove/.env` to the other machine over SSH and start the service there. Its clock must be right
+   (signatures allow 300 s).
+
+Check: `smoke.sh --only clumsycove`, `npm run smoke -- --webhook-test clumsycove --only webhook` (in `/srv/tretu`) PASSes,
+sign in from the game, playtime shows up in the profile.
+**Rollback:** restore the `.before-cove` files and reload both; auth disables the client at boot. The game keeps working
+without an account.
 
 ## 8. Verification
 

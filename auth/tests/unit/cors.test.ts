@@ -4,6 +4,8 @@ import { allowedOrigins, corsHeaders, isCorsPath, preflight, withCors } from "@/
 const clients = JSON.stringify({
   saga: { type: "confidential", secret: "0123456789abcdef0123", redirectUris: ["https://saga.tretu.de/api/auth/oauth2/callback/tretu"] },
   hollowmere: { type: "public", redirectUris: ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"] },
+  // A desktop game without an https redirect adds no origin.
+  "clumsy-cove": { type: "public", redirectUris: ["http://127.0.0.1/callback"] },
 })
 
 describe("OIDC CORS", () => {

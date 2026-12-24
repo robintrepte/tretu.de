@@ -29,6 +29,7 @@ function load(out) {
     hollowmere: env("hollowmere/server.env"),
     mc: env("mc-dashboard/.env"),
     city: env("city/.env"),
+    clumsycove: env("clumsycove/.env"),
     roles: env("postgres/roles.env"),
     nakamaYaml: readFileSync(path.join(out, "hollowmere/local.yml"), "utf8"),
   };
@@ -66,6 +67,10 @@ test("one TRETU_APP_SECRET per app, identical in TRETU_APPS_JSON on tretu.de and
   assert.equal(apps.city.webhook, "https://city.tretu.de/api/tretu/webhook");
   assert.equal(files.city.TRETU_APP_ID, "city");
   assert.equal(files.city.TRETU_LEGAL_URL, "https://tretu.de");
+  assert.equal(apps.clumsycove.secret, files.clumsycove.TRETU_APP_SECRET);
+  assert.equal(apps.clumsycove.webhook, "https://cove.tretu.de/api/tretu/webhook");
+  assert.equal(files.clumsycove.TRETU_APP_ID, "clumsycove");
+  assert.equal(files.clumsycove.TRETU_PLATFORM_URL, "https://tretu.de");
 });
 
 test("TRETU_OAUTH_CLIENTS_JSON matches every client's id, secret, redirect and post-logout URI", () => {
@@ -99,6 +104,17 @@ test("TRETU_OAUTH_CLIENTS_JSON matches every client's id, secret, redirect and p
     redirectUris: ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"],
     postLogoutRedirectUris: ["https://hollowmere.tretu.de/"],
   });
+  // Desktop game: public client with only the loopback redirect, no secret anywhere, no database on this server.
+  assert.deepEqual(clients["clumsy-cove"], {
+    type: "public",
+    name: "Clumsy Cove",
+    redirectUris: ["http://127.0.0.1/callback"],
+    postLogoutRedirectUris: ["https://cove.tretu.de/"],
+  });
+  assert.equal(files.clumsycove.TRETU_AUTH_ISSUER, "https://auth.tretu.de");
+  assert.equal(files.clumsycove.TRETU_AUTH_CLIENT_ID, "clumsy-cove");
+  assert.equal(files.clumsycove.TRETU_AUTH_CLIENT_SECRET, undefined);
+  assert.equal(files.clumsycove.DATABASE_URL, undefined);
   assert.match(files.nakamaYaml, /"TRETU_AUTH_ISSUER=https:\/\/auth\.tretu\.de"/);
   assert.equal(files.auth.TRETU_AUTH_ISSUER, "https://auth.tretu.de");
 });
@@ -158,7 +174,7 @@ test("files are mode 600 in 700 directories; nothing secret is printed", () => {
   assert.equal(statSync(out).mode & 0o777, 0o700);
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
   const all = walk(out);
-  assert.equal(all.length, 10);
+  assert.equal(all.length, 11);
   for (const file of all) {
     assert.equal(statSync(file).mode & 0o777, 0o600, file);
     assert.equal(statSync(path.dirname(file)).mode & 0o777, 0o700, path.dirname(file));
@@ -237,19 +253,19 @@ test("other domains (staging) produce matching hosts", () => {
   const web = parseEnv(built.find((f) => f.app === "tretu-web").content);
   assert.deepEqual(
     JSON.parse(web.TRETU_STATUS_TARGETS_JSON).map((t) => t.url),
-    ["https://staging.tretu.de", "https://auth.staging.tretu.de", "https://saga.staging.tretu.de", "https://play.staging.tretu.de", "https://hollowmere.staging.tretu.de", "https://mc.staging.tretu.de", "https://city.staging.tretu.de"].map((h) => `${h}/api/health`)
+    ["https://staging.tretu.de", "https://auth.staging.tretu.de", "https://saga.staging.tretu.de", "https://play.staging.tretu.de", "https://hollowmere.staging.tretu.de", "https://mc.staging.tretu.de", "https://city.staging.tretu.de", "https://cove.staging.tretu.de"].map((h) => `${h}/api/health`)
   );
   assert.throws(() => main(["--out", tmp, "--domain", "not a domain"], () => {}));
 });
 
 test("status targets: one /api/health per service, no analytics or status host left", () => {
   const targets = JSON.parse(files.web.TRETU_STATUS_TARGETS_JSON);
-  assert.deepEqual(targets.map((t) => t.id), ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city"]);
+  assert.deepEqual(targets.map((t) => t.id), ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"]);
   for (const t of targets) assert.match(t.url, /^https:\/\/([a-z]+\.)?tretu\.de\/api\/health$/);
   assert.equal(files.web.TRETU_STATUS_DISCORD_WEBHOOK_URL, "");
   assert.equal(files.web.TRETU_STATUS_MINECRAFT, "mc.tretu.de:25565");
   assert.equal(files.web.TRETU_STATUS_CERT_HOSTS, "map.tretu.de,mcp.hollowmere.tretu.de");
-  for (const env of [files.web, files.auth, files.saga, files.play, files.mc, files.city]) {
+  for (const env of [files.web, files.auth, files.saga, files.play, files.mc, files.city, files.clumsycove]) {
     for (const key of Object.keys(env)) assert.doesNotMatch(key, /UMAMI/);
     for (const value of Object.values(env)) assert.doesNotMatch(value, /stats\.tretu|status\.tretu/);
   }

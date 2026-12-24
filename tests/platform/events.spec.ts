@@ -266,6 +266,42 @@ test("Tretu City: signed city.* stats count, give XP and City badges", async () 
   }
 });
 
+test("Clumsy Cove: playtime gives XP; its badges come without credits or badge XP", async () => {
+  const secret = "clumsycove-secret-0123456789abcdef";
+  const before = process.env.TRETU_APPS_JSON;
+  process.env.TRETU_APPS_JSON = JSON.stringify({ ...JSON.parse(before ?? "{}"), clumsycove: { secret, webhook: "https://cove.test/api/tretu/webhook" } });
+  try {
+    const sub = uuid();
+    await seedUser(sub, "cora");
+    const send = async (body: unknown) => {
+      const res = await postEvents(await signedRequest("clumsycove", "POST", "/api/v1/events", body, { secret }), ctx());
+      return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+    };
+    const milestones = ["first-delivery", "first-vehicle", "island-2", "island-3", "island-4", "island-5", "rocket-launch"];
+    const res = await send({
+      events: [
+        envelope("clumsycove", sub, "stat.increment", { key: "clumsycove.playtime.minutes", by: 600 }),
+        ...milestones.map((key) => envelope("clumsycove", sub, "achievement.unlocked", { key: `clumsycove.${key}` })),
+      ],
+    });
+    assert.equal(res.status, 202);
+    assert.equal((await send(envelope("clumsycove", sub, "stat.increment", { key: "city.roads.km", by: 1 }))).body.error, "invalid_key");
+
+    assert.equal((await getStats(platformDb, sub))["clumsycove.achievements"], 7);
+    const badges = await badgeRows(sub);
+    assert.deepEqual(
+      badges.map((b) => b.badgeKey).sort(),
+      ["first-delivery", "first-vehicle", "island-2", "island-5", "playtime-10h", "playtime-1h", "rocket-launch"].map((k) => `clumsycove.${k}`)
+    );
+    assert.ok(badges.every((b) => b.credits === 0 && b.xp === 0));
+    // 600 minutes = 120 XP, seven achievements = 25 XP each (the platform's rule for every app), nothing from badges.
+    const [progress] = await platformDb.select().from(platformUserProgress).where(eq(platformUserProgress.sub, sub));
+    assert.equal(progress.xp, 120 + 7 * 25);
+  } finally {
+    process.env.TRETU_APPS_JSON = before;
+  }
+});
+
 test("Tretu City: grown buildings, road kilometres and population achievements give City badges", async () => {
   const secret = "city-secret-0123456789abcdef";
   const before = process.env.TRETU_APPS_JSON;

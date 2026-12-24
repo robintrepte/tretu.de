@@ -12,7 +12,7 @@ export const DATENSCHUTZ_TOC_EN = [
   { id: "einbindungen", title: "Embedded third-party content" },
   { id: "saga", title: "Saga" },
   { id: "play", title: "Tretu Play" },
-  { id: "hollowmere", title: "Hollowmere" },
+  { id: "hollowmere", title: "Hollowmere and Clumsy Cove" },
   { id: "minecraft", title: "Minecraft server and dashboard" },
   { id: "teamspeak-discord", title: "TeamSpeak, Discord and social networks" },
   { id: "game-server", title: "Game server dashboard (team)" },
@@ -57,6 +57,7 @@ export function DatenschutzEn() {
           <li>the AI role-playing game Saga at {SERVICES.saga},</li>
           <li>the browser game collection Tretu Play at {SERVICES.play},</li>
           <li>the game Hollowmere (website {SERVICES.hollowmere}, web version and desktop apps),</li>
+          <li>the desktop game Clumsy Cove and its online service at {SERVICES.cove},</li>
           <li>the Tretu Minecraft server and its dashboard at {SERVICES.minecraft},</li>
           <li>the status page of our services ({SERVICES.status}),</li>
           <li>our community servers on TeamSpeak and Discord and our social media profiles.</li>
@@ -138,7 +139,8 @@ export function DatenschutzEn() {
             time, requested address, HTTP status code, amount of data transferred, the previously visited page (referrer) and
             browser and operating system (user agent). We need this data to deliver the pages, find errors and fend off attacks
             (Art. 6(1)(f) GDPR). Log files are deleted after 7 days at the latest, unless we exceptionally need them longer to
-            investigate a specific security incident.
+            investigate a specific security incident. The online service of Clumsy Cove ({SERVICES.cove}, web server Apache) only
+            writes the time, type of request and status code to its access log, no IP addresses.
           </P>
         </Sub>
         <Sub title="DNS and network: Cloudflare">
@@ -154,7 +156,8 @@ export function DatenschutzEn() {
         </Sub>
         <Sub title="Security">
           <P>
-            We transmit all data encrypted (TLS). We only store passwords as secure hashes and access tokens for third-party
+            We transmit all data encrypted (TLS); the exception is the game data of Clumsy Cove during a session (
+            <A href="#hollowmere">section 11</A>). We only store passwords as secure hashes and access tokens for third-party
             services in encrypted form. Only a few authorised people have access to servers and databases. To prevent abuse, we
             limit, for example, the number of sign-in attempts.
           </P>
@@ -227,7 +230,7 @@ export function DatenschutzEn() {
         </Sub>
         <Sub title="Signing in to our services">
           <P>
-            All Tretu services ({SERVICES.hub}, Saga, Tretu Play, Hollowmere and the Minecraft dashboard) sign you in only via
+            All Tretu services ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove and the Minecraft dashboard) sign you in only via
             “Sign in with your Tretu account”; the services no longer have their own passwords or sign-in via Discord, Google or
             Apple. When you sign in, the Tretu account transmits to the service via OpenID Connect your Tretu ID, username, display
             name, profile picture, email address with its verification status, language, roles, the IDs of linked accounts and –
@@ -476,7 +479,7 @@ export function DatenschutzEn() {
         </Sub>
       </Section>
 
-      <Section id="hollowmere" title="11. Hollowmere">
+      <Section id="hollowmere" title="11. Hollowmere and Clumsy Cove">
         <P>
           Hollowmere is a game for browsers and desktops. We run the website ({SERVICES.hollowmere}) and the game server on our
           server in Germany; as the game server we use the open-source software Nakama, which we operate ourselves. Offline, your
@@ -512,6 +515,37 @@ export function DatenschutzEn() {
           distribution platform, that platform processes the resulting data under its own responsibility. Cloud saves are kept
           until you delete the farm in the game or we delete the account.
         </P>
+        <Sub title="Clumsy Cove">
+          <P>
+            Clumsy Cove is a desktop game. A Tretu account is optional: alone, on a local network and by direct join you play
+            without an account and without our online service ({SERVICES.cove}). If you sign in, the service processes:
+          </P>
+          <UL>
+            <li>
+              Account: Tretu ID, username, display name, profile picture and a session (at most 30 days,
+              stored only as a checksum).
+            </li>
+            <li>
+              Friends and sessions: your friends list, requests and invites from {SERVICES.hub} (section 7) as well as the name, code
+              and participants of open game sessions while they exist. The host of a session receives the Tretu ID, username and
+              display name of the other players.
+            </li>
+            <li>
+              Online status as well as playtime and achievements: sent to your profile on {SERVICES.hub} (section 7) only if you allow it
+              in the game. You decide on each of them separately and can change it there at any time.
+            </li>
+            <li>
+              IP address: in internet sessions our server relays the game data between the host and the other players and processes
+              your IP address for as long as the connection lasts; the other players do not see it. With a direct join, the host and
+              the players are connected without our server: the host learns your IP address and you learn theirs. The game data is
+              not additionally encrypted in transit.
+            </li>
+          </UL>
+          <P>
+            The legal basis is the performance of the contract of use (Art. 6(1)(b) GDPR). If you delete your Tretu account, the
+            service deletes all data relating to it.
+          </P>
+        </Sub>
       </Section>
 
       <Section id="minecraft" title="12. Minecraft server and dashboard">

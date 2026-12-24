@@ -37,6 +37,8 @@ export const APPS = {
   hollowmere: { host: "hollowmere.", dir: "/srv/hollowmere", db: "nakama", port: 7350 },
   "mc-dashboard": { host: "mc.", dir: "/srv/tretu-minecraft", db: "mc_dashboard", port: 8130 },
   city: { host: "city.", dir: "/srv/city", db: "city", port: 3060, pm2: "city.tretu.de" },
+  // Clumsy Cove's service runs on another machine: no database, port or PM2 entry on this server.
+  clumsycove: { host: "cove." },
 };
 
 /**
@@ -49,8 +51,8 @@ export const SAGA_STORAGE_DIR = "/var/www/saga.tretu.de/public/images";
 export const DB_ROLES = ["tretu_web", "tretu_auth", "saga", "play", "mc_dashboard", "city", "nakama", "tretu_legacy_reader"];
 
 /** Apps that sign platform calls (contract §1) and the ones that receive webhooks (convention path). */
-export const SIGNING_APPS = ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city"];
-const WEBHOOK_APPS = ["saga", "play", "hollowmere", "mc-dashboard", "city"];
+export const SIGNING_APPS = ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"];
+const WEBHOOK_APPS = ["saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"];
 const CONFIDENTIAL_CLIENTS = ["tretu-web", "saga", "play", "mc-dashboard", "city"];
 
 const hex = (bytes) => randomBytes(bytes).toString("hex");
@@ -103,6 +105,7 @@ export function urls(domain) {
     hollowmere: base("hollowmere"),
     mc: base("mc-dashboard"),
     city: base("city"),
+    clumsycove: base("clumsycove"),
     mcp: `https://mcp.hollowmere.${domain}`,
   };
 }
@@ -115,6 +118,7 @@ export function appsJson(domain, s) {
     hollowmere: `${u.hollowmere}/api/tretu/webhook`, // served by hollowmere-mcp (127.0.0.1:8787) via nginx
     "mc-dashboard": `${u.mc}/api/tretu/webhook`,
     city: `${u.city}/api/tretu/webhook`,
+    clumsycove: `${u.clumsycove}/api/tretu/webhook`,
   };
   return Object.fromEntries(
     SIGNING_APPS.map((app) => [app, WEBHOOK_APPS.includes(app) ? { secret: s[`app.${app}`], webhook: webhook[app] } : { secret: s[`app.${app}`] }])
@@ -132,6 +136,7 @@ export function statusTargets(domain) {
     { id: "hollowmere", url: `${u.hollowmere}/api/health` },
     { id: "mc-dashboard", url: `${u.mc}/api/health` },
     { id: "city", url: `${u.city}/api/health` },
+    { id: "clumsycove", url: `${u.clumsycove}/api/health` },
   ];
 }
 
@@ -178,6 +183,13 @@ export function oauthClientsJson(domain, s) {
       name: "Hollowmere",
       redirectUris: [`${u.hollowmere}/auth/callback`, "http://127.0.0.1/callback"],
       postLogoutRedirectUris: [`${u.hollowmere}/`],
+    },
+    // Desktop game: loopback only (any port, RFC 8252 §7.3), so it adds no CORS origin.
+    "clumsy-cove": {
+      type: "public",
+      name: "Clumsy Cove",
+      redirectUris: ["http://127.0.0.1/callback"],
+      postLogoutRedirectUris: [`${u.clumsycove}/`],
     },
   };
 }
@@ -411,6 +423,21 @@ function specs(domain, s) {
         "# Optional limits (defaults shown)\n# CITY_CHECKPOINT_MINUTES=10\n# CITY_UNLOAD_MINUTES=10\n# CITY_MAX_RUNNING=10\n# CITY_MAX_UNATTENDED_SPEED=1",
       ],
     },
+    clumsycove: {
+      file: "clumsycove/.env",
+      target: "the env file of the Clumsy Cove service on ITS machine, not on the Tretu server",
+      doc: "deploy/GO-LIVE.md 7.7",
+      lines: [
+        "# Tretu-Konto (public client clumsy-cove, PKCE only: no secret); the service checks the game's ID tokens",
+        ["TRETU_AUTH_ISSUER", u.auth],
+        ["TRETU_AUTH_CLIENT_ID", "clumsy-cove"],
+        "# Tretu platform (contract §3–§5): signed requests, stats, friends, presence, invites; webhooks at /api/tretu/webhook",
+        ["TRETU_PLATFORM_URL", u.web],
+        ["TRETU_APP_ID", "clumsycove"],
+        ["TRETU_APP_SECRET", G("app.clumsycove")],
+        ["TRETU_LEGAL_URL", u.web],
+      ],
+    },
     postgres: {
       file: "postgres/roles.env",
       target: "(input of deploy/scripts/create-databases.sh, keep with the secrets)",
@@ -549,6 +576,7 @@ const IMPORT_SECRET_KEYS = {
   hollowmere: { NAKAMA_HTTP_KEY: "nakama.httpKey" },
   "mc-dashboard": { TRETU_APP_SECRET: "app.mc-dashboard", TRETU_AUTH_CLIENT_SECRET: "oauth.mc-dashboard" },
   city: { TRETU_APP_SECRET: "app.city", TRETU_AUTH_CLIENT_SECRET: "oauth.city" },
+  clumsycove: { TRETU_APP_SECRET: "app.clumsycove" },
 };
 const MIN_IMPORTED_SECRET = 16;
 

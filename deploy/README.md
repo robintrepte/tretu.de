@@ -9,7 +9,7 @@ rollbacks). Tools in this folder:
 
 | Path | What |
 |---|---|
-| `env/*.example` | env templates for every app (tretu-web, tretu-auth, saga, play, Hollowmere `server/.env` + Nakama `local.yml`, mc-dashboard, city, Postgres roles), rendered by `generate-secrets.mjs --templates deploy/env` |
+| `env/*.example` | env templates for every app (tretu-web, tretu-auth, saga, play, Hollowmere `server/.env` + Nakama `local.yml`, mc-dashboard, city, Clumsy Cove, Postgres roles), rendered by `generate-secrets.mjs --templates deploy/env` |
 | `scripts/generate-secrets.mjs` | one consistent set of secrets → filled env files (mode 600), `--import` keeps running apps' values |
 | `scripts/create-databases.sh` | one least-privileged role + database per app, idempotent |
 | `scripts/smoke.sh` | every `/api/health`, OIDC discovery + JWKS, the status data (`/api/status` fresh), signed platform ping, optionally `--webhook-test <app>\|all` (signed test webhook, expects 204) → pass/fail table |
@@ -29,6 +29,7 @@ rollbacks). Tools in this folder:
 | Hollowmere web + Nakama | hollowmere.tretu.de | hollowmere | hollowmere-nakama | 7350 (console 7351, localhost) | nakama |
 | Minecraft dashboard | mc.tretu.de | tretu-minecraft/dashboard | mc-dashboard | 8130 | mc_dashboard |
 | Tretu City | city.tretu.de | city.tretu.de | city.tretu.de | 3060 | city |
+| Clumsy Cove service | cove.tretu.de | spiel (`Server/vermittlung`) | – (another machine) | – | – |
 
 tretu.de additionally runs the workers `tretu-orchestrator`, `tretu-ts-rank` and `tretu-platform-worker` (see
 [DEPLOY.md](../DEPLOY.md)). There is no analytics service and no separate status service.

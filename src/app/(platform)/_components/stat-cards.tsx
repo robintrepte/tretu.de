@@ -1,4 +1,4 @@
-import { BookOpen, Box, Building2, Gamepad2, Leaf, type LucideIcon } from "lucide-react";
+import { BookOpen, Box, Building2, Gamepad2, Leaf, TreePalm, type LucideIcon } from "lucide-react";
 
 import { formatNumber } from "@/lib/platform/format";
 import type { PlatformLocale, Translator } from "@/lib/platform/i18n-core";
@@ -81,6 +81,20 @@ export function buildStatCards(stats: Record<string, number>, t: Translator, loc
         { label: t("profile.stats.city.coop"), value: fmt(n("city.coop.sessions")) },
         { label: t("profile.stats.city.grown"), value: fmt(n("city.buildings.grown")) },
         { label: t("profile.stats.city.roads"), value: t("profile.stats.city.km", { km: fmt(n("city.roads.km")) }) },
+      ],
+    });
+  }
+  if (n("clumsycove.playtime.minutes") + n("clumsycove.achievements") > 0) {
+    cards.push({
+      key: "clumsycove",
+      title: t("apps.clumsycove"),
+      icon: TreePalm,
+      items: [
+        {
+          label: t("profile.stats.clumsycove.playtime"),
+          value: t("profile.stats.clumsycove.hours", { hours: Math.floor(n("clumsycove.playtime.minutes") / 60) }),
+        },
+        { label: t("profile.stats.clumsycove.milestones"), value: fmt(n("clumsycove.achievements")) },
       ],
     });
   }
