@@ -139,7 +139,8 @@ export function DatenschutzEn() {
             time, requested address, HTTP status code, amount of data transferred, the previously visited page (referrer) and
             browser and operating system (user agent). We need this data to deliver the pages, find errors and fend off attacks
             (Art. 6(1)(f) GDPR). Log files are deleted after 7 days at the latest, unless we exceptionally need them longer to
-            investigate a specific security incident.
+            investigate a specific security incident. The online service of Clumsy Cove ({SERVICES.cove}, web server Apache) only
+            writes the time, type of request and status code to its access log, no IP addresses.
           </P>
         </Sub>
         <Sub title="DNS and network: Cloudflare">
@@ -155,7 +156,8 @@ export function DatenschutzEn() {
         </Sub>
         <Sub title="Security">
           <P>
-            We transmit all data encrypted (TLS). We only store passwords as secure hashes and access tokens for third-party
+            We transmit all data encrypted (TLS); the exception is the game data of Clumsy Cove during a session (
+            <A href="#hollowmere">section 11</A>). We only store passwords as secure hashes and access tokens for third-party
             services in encrypted form. Only a few authorised people have access to servers and databases. To prevent abuse, we
             limit, for example, the number of sign-in attempts.
           </P>

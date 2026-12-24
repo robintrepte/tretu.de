@@ -142,7 +142,9 @@ export function DatenschutzDe() {
             Datum und Uhrzeit, aufgerufene Adresse, HTTP-Statuscode, übertragene Datenmenge, die zuvor besuchte Seite (Referrer)
             sowie Browser und Betriebssystem (User-Agent). Wir benötigen diese Daten, um die Seiten auszuliefern, Fehler zu
             finden und Angriffe abzuwehren (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach spätestens 7 Tagen gelöscht,
-            soweit wir sie nicht ausnahmsweise zur Aufklärung eines konkreten Sicherheitsvorfalls länger benötigen.
+            soweit wir sie nicht ausnahmsweise zur Aufklärung eines konkreten Sicherheitsvorfalls länger benötigen. Der
+            Online-Dienst von Clumsy Cove ({SERVICES.cove}, Webserver Apache) schreibt in sein Zugriffsprotokoll nur Zeitpunkt, Art
+            der Anfrage und Statuscode, keine IP-Adressen.
           </P>
         </Sub>
         <Sub title="DNS und Netzwerk: Cloudflare">
@@ -159,7 +161,8 @@ export function DatenschutzDe() {
         </Sub>
         <Sub title="Sicherheit">
           <P>
-            Wir übertragen alle Daten verschlüsselt (TLS). Passwörter speichern wir nur als sicheren Hash, Zugangstoken für
+            Wir übertragen alle Daten verschlüsselt (TLS); eine Ausnahme sind die Spieldaten von Clumsy Cove während einer Runde
+            (<A href="#hollowmere">Abschnitt 11</A>). Passwörter speichern wir nur als sicheren Hash, Zugangstoken für
             Drittdienste verschlüsselt. Zugriff auf Server und Datenbanken haben nur wenige berechtigte Personen. Zum Schutz vor
             Missbrauch begrenzen wir zum Beispiel die Anzahl von Anmeldeversuchen.
           </P>
