@@ -542,7 +542,7 @@ export function DatenschutzDe() {
           </P>
           <UL>
             <li>
-              Konto: Tretu-ID, Benutzername, Anzeigename, Profilbild, den Namen deines Geräts und eine Sitzung (höchstens 30 Tage,
+              Konto: Tretu-ID, Benutzername, Anzeigename, Profilbild und eine Sitzung (höchstens 30 Tage,
               nur als Prüfsumme gespeichert).
             </li>
             <li>
@@ -551,8 +551,8 @@ export function DatenschutzDe() {
               Anzeigenamen der Mitspieler.
             </li>
             <li>
-              Online-Status sowie Spielzeit und Erfolge: gehen an dein Profil auf {SERVICES.hub} (Abschnitt 7). Beides kannst du im
-              Spiel getrennt abschalten.
+              Online-Status sowie Spielzeit und Erfolge: gehen nur dann an dein Profil auf {SERVICES.hub} (Abschnitt 7), wenn du es im
+              Spiel erlaubst. Du entscheidest für beides getrennt und kannst es dort jederzeit ändern.
             </li>
             <li>
               IP-Adresse: Bei Internet-Runden leitet unser Server die Spieldaten zwischen Gastgeber und Mitspielern weiter und

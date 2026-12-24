@@ -520,7 +520,7 @@ export function DatenschutzEn() {
           </P>
           <UL>
             <li>
-              Account: Tretu ID, username, display name, profile picture, the name of your device and a session (at most 30 days,
+              Account: Tretu ID, username, display name, profile picture and a session (at most 30 days,
               stored only as a checksum).
             </li>
             <li>
@@ -529,8 +529,8 @@ export function DatenschutzEn() {
               display name of the other players.
             </li>
             <li>
-              Online status as well as playtime and achievements: sent to your profile on {SERVICES.hub} (section 7). You can turn
-              each of them off in the game.
+              Online status as well as playtime and achievements: sent to your profile on {SERVICES.hub} (section 7) only if you allow it
+              in the game. You decide on each of them separately and can change it there at any time.
             </li>
             <li>
               IP address: in internet sessions our server relays the game data between the host and the other players and processes
