@@ -160,6 +160,13 @@ body.home-page footer a,
 body.home-page footer button {
   color: white !important;
 }
+/* Dropdowns have the page background, so white links would vanish in light mode */
+body.home-page header .nav-dropdown a {
+  color: var(--foreground) !important;
+}
+body.home-page header .nav-dropdown a:hover {
+  color: var(--tretu-accent) !important;
+}
 body.home-page header a:hover,
 body.home-page footer a:hover {
   color: rgba(255, 255, 255, 0.9) !important;

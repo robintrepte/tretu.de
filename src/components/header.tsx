@@ -25,6 +25,9 @@ const socialLinks = [
 const headerIconLinkClass =
   "inline-flex size-11 shrink-0 items-center justify-center text-header-fg transition-colors hover:text-[var(--tretu-accent)] md:size-auto md:min-h-0 md:min-w-0";
 
+const navLinkClass =
+  "flex items-center px-2 py-2 text-header-fg transition-colors hover:text-[var(--tretu-accent)] md:px-3";
+
 export function Header() {
   const t = useTranslations("header");
   const tNav = useTranslations("nav");
@@ -101,20 +104,24 @@ export function Header() {
         <nav className="hidden flex-1 items-center justify-center md:flex" aria-label={t("mainNav")}>
           <ul className="flex flex-wrap items-center justify-center gap-1 text-sm uppercase tracking-wide md:gap-4">
             {navItems.filter((item) => !item.highlight).map((item) => (
-              <li key={item.href} className="relative group">
+              <li key={item.labelKey} className="relative group">
                 {item.children ? (
                   <>
-                    <Link
-                      href={item.href}
-                      className="flex items-center px-2 py-2 text-header-fg transition-colors hover:text-[var(--tretu-accent)] md:px-3"
-                    >
-                      {tNav(item.labelKey)}
-                    </Link>
-                    <ul className="absolute left-0 top-full hidden min-w-[180px] rounded border border-border bg-background py-1 shadow-lg group-hover:block">
+                    {item.href ? (
+                      <Link href={item.href} className={navLinkClass}>
+                        {tNav(item.labelKey)}
+                      </Link>
+                    ) : (
+                      <button type="button" className={`${navLinkClass} cursor-default uppercase tracking-wide`}>
+                        {tNav(item.labelKey)}
+                      </button>
+                    )}
+                    <ul className="nav-dropdown absolute left-0 top-full hidden min-w-[180px] rounded border border-border bg-background py-1 shadow-lg group-focus-within:block group-hover:block">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
                             href={child.href}
+                            {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                             className="block px-4 py-2 text-foreground hover:bg-muted hover:text-[var(--tretu-accent)]"
                           >
                             {tNav(child.labelKey)}
@@ -125,7 +132,7 @@ export function Header() {
                   </>
                 ) : (
                   <Link
-                    href={item.href}
+                    href={item.href ?? "/"}
                     className="block px-2 py-2 text-header-fg transition-colors hover:text-[var(--tretu-accent)] md:px-3"
                   >
                     {tNav(item.labelKey)}
