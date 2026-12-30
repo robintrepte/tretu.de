@@ -21,26 +21,18 @@ export const PLAY_URL = "https://play.tretu.de";
 
 export const PLAY_NAV_ITEM: NavItem = { labelKey: "play", href: PLAY_URL, external: true, highlight: true };
 
-export const MAP_NAV_ITEM: NavChild = {
-  labelKey: "map",
-  href: "/map/",
+/** Our own games and servers. The Minecraft map is part of mc.tretu.de. */
+const GAMES_NAV_ITEM: NavItem = {
+  labelKey: "games",
+  children: [
+    { labelKey: "minecraft", href: "https://mc.tretu.de", external: true },
+    { labelKey: "clumsyCove", href: "https://cove.tretu.de", external: true },
+    { labelKey: "hollowmere", href: "https://hollowmere.tretu.de", external: true },
+    { labelKey: "city", href: "https://city.tretu.de", external: true },
+    { labelKey: "saga", href: "https://saga.tretu.de", external: true },
+    { labelKey: "play", href: PLAY_URL, external: true },
+  ],
 };
-
-/** Our own games and servers. The map is a page of this site and only listed while it is reachable. */
-function gamesNavItem(includeMap: boolean): NavItem {
-  return {
-    labelKey: "games",
-    children: [
-      { labelKey: "minecraft", href: "https://mc.tretu.de", external: true },
-      ...(includeMap ? [MAP_NAV_ITEM] : []),
-      { labelKey: "clumsyCove", href: "https://cove.tretu.de", external: true },
-      { labelKey: "hollowmere", href: "https://hollowmere.tretu.de", external: true },
-      { labelKey: "city", href: "https://city.tretu.de", external: true },
-      { labelKey: "saga", href: "https://saga.tretu.de", external: true },
-      { labelKey: "play", href: PLAY_URL, external: true },
-    ],
-  };
-}
 
 const NAV_BASE: NavItem[] = [
   { labelKey: "teamspeak", href: "/teamspeak/", children: [{ labelKey: "ranking", href: "/ranking/" }] },
@@ -49,6 +41,4 @@ const NAV_BASE: NavItem[] = [
   { labelKey: "videos", href: "/videos/" },
 ];
 
-export function getNavItems(options: { includeMap: boolean }): NavItem[] {
-  return [...NAV_BASE, gamesNavItem(options.includeMap), PLAY_NAV_ITEM];
-}
+export const NAV_ITEMS: NavItem[] = [...NAV_BASE, GAMES_NAV_ITEM, PLAY_NAV_ITEM];

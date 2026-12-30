@@ -3,11 +3,11 @@
 import { Gamepad2, LogIn } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { UserMenu, type UserMenuState } from "@/components/auth/user-menu";
 import { HeaderLogo } from "@/components/header-logo";
 import { MobileNav } from "@/components/mobile-nav";
-import { getNavItems, PLAY_URL } from "@/lib/nav/items";
+import { NAV_ITEMS, PLAY_URL } from "@/lib/nav/items";
 
 type AccessPayload = {
   allowed?: boolean;
@@ -35,9 +35,6 @@ export function Header() {
   const [userMenu, setUserMenu] = useState<UserMenuState | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
-  const [mapAvailable, setMapAvailable] = useState(false);
-
-  const navItems = useMemo(() => getNavItems({ includeMap: mapAvailable }), [mapAvailable]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -76,21 +73,6 @@ export function Header() {
     };
   }, []);
 
-  useEffect(() => {
-    let mounted = true;
-    void fetch("/api/map/availability")
-      .then((res) => (res.ok ? res.json() : { available: false }))
-      .then((data: { available?: boolean }) => {
-        if (mounted) setMapAvailable(Boolean(data.available));
-      })
-      .catch(() => {
-        if (mounted) setMapAvailable(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
   const showAuthAction = authChecked;
 
   return (
@@ -103,7 +85,7 @@ export function Header() {
         </Link>
         <nav className="hidden flex-1 items-center justify-center md:flex" aria-label={t("mainNav")}>
           <ul className="flex flex-wrap items-center justify-center gap-1 text-sm uppercase tracking-wide md:gap-4">
-            {navItems.filter((item) => !item.highlight).map((item) => (
+            {NAV_ITEMS.filter((item) => !item.highlight).map((item) => (
               <li key={item.labelKey} className="relative group">
                 {item.children ? (
                   <>
@@ -190,7 +172,7 @@ export function Header() {
             />
           ) : null}
           <div className="flex items-center gap-3">
-            <MobileNav navItems={navItems} />
+            <MobileNav navItems={NAV_ITEMS} />
             {authChecked && userMenu ? <UserMenu state={userMenu} triggerClassName={headerIconLinkClass} /> : null}
             {authChecked && !isAuthenticated ? (
               <Link
