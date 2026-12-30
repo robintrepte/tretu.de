@@ -5,8 +5,13 @@
     "discord": "Discord",
     "live": "Livestream",
     "videos": "Videos",
-    "map": "Minecraft Map",
-    "play": "Play"
+    "play": "Play",
+    "games": "Spiele",
+    "minecraft": "Minecraft",
+    "clumsyCove": "Clumsy Cove",
+    "hollowmere": "Hollowmere",
+    "city": "Tretu City",
+    "saga": "Saga"
   },
   "header": {
     "mainNav": "Hauptmenü",

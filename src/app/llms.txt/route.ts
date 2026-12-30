@@ -22,6 +22,12 @@ ${DEFAULT_DESCRIPTION}
 - YouTube Videos: ${SITE_URL}/videos
 - Teamspeak Ranking: ${SITE_URL}/ranking
 - Minecraft Map: ${SITE_URL}/map
+- Minecraft servers: https://mc.tretu.de
+- Clumsy Cove (co-op island game): https://cove.tretu.de
+- Hollowmere: https://hollowmere.tretu.de
+- Tretu City: https://city.tretu.de
+- Saga: https://saga.tretu.de
+- Tretu Play (browser games with friends): https://play.tretu.de
 - Impressum (Legal): ${SITE_URL}/impressum
 - Datenschutz (Privacy): ${SITE_URL}/datenschutz
 - AGB (Terms of use, Tretu-Credits): ${SITE_URL}/agb

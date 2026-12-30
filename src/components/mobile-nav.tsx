@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import type { NavItem } from "@/lib/nav/items";
+import { PLAY_URL, type NavItem } from "@/lib/nav/items";
 
 const socialLinks = [
   { label: "Twitch", href: "https://www.twitch.tv/TretuDE", icon: "twitch" },
@@ -35,10 +35,10 @@ export function MobileNav({ navItems }: { navItems: NavItem[] }) {
         side="right"
         className="mobile-menu-sheet w-full max-w-full sm:max-w-full h-full min-h-dvh bg-background border-0 text-foreground p-0 data-[state=open]:duration-300 data-[state=closed]:duration-200"
       >
-        <nav className="flex h-full flex-col items-center justify-center px-8 py-12 text-center" aria-label={t("mobileNav")}>
+        <nav className="flex h-full flex-col items-center overflow-y-auto px-8 py-12 text-center before:m-auto after:m-auto" aria-label={t("mobileNav")}>
           <ul className="flex flex-col items-center gap-2">
             {navItems.map((item) => (
-              <li key={item.href} className="w-full max-w-xs">
+              <li key={item.labelKey} className="w-full max-w-xs">
                 {item.highlight ? (
                   <a
                     href={item.href}
@@ -48,6 +48,8 @@ export function MobileNav({ navItems }: { navItems: NavItem[] }) {
                   >
                     {tNav(item.labelKey)}
                   </a>
+                ) : !item.href ? (
+                  <p className="px-6 py-5 text-3xl font-medium uppercase tracking-wide">{tNav(item.labelKey)}</p>
                 ) : (
                   <Link
                     href={item.href}
@@ -57,12 +59,13 @@ export function MobileNav({ navItems }: { navItems: NavItem[] }) {
                     {tNav(item.labelKey)}
                   </Link>
                 )}
-                {item.children?.map((child) => (
+                {item.children?.filter((child) => child.href !== PLAY_URL).map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
+                    {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-8 py-4 text-2xl text-muted-foreground transition-colors hover:bg-muted hover:text-[var(--tretu-accent)] active:bg-muted"
+                    className="block rounded-lg px-8 py-2.5 text-2xl text-muted-foreground transition-colors hover:bg-muted hover:text-[var(--tretu-accent)] active:bg-muted"
                   >
                     {tNav(child.labelKey)}
                   </Link>
