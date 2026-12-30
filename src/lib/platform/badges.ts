@@ -15,7 +15,7 @@ export type BadgeRule =
   /** Tretu-Konto created on or before TRETU_EARLY_SUPPORTER_UNTIL (default 2027-03-31). */
   | { type: "earlySupporter" };
 
-export type BadgeCategory = "play" | "saga" | "hollowmere" | "minecraft" | "city" | "clumsycove" | "community";
+export type BadgeCategory = "play" | "saga" | "hollowmere" | "minecraft" | "city" | "clumsycove" | "exfil" | "community";
 
 export type BadgeDefinition = {
   key: string;
@@ -364,6 +364,78 @@ export const BADGES: readonly BadgeDefinition[] = [
     xp: 0,
     credits: 0,
     rule: { type: "achievement", key: "clumsycove.rocket-launch" },
+  },
+  // Exfil: named after the game's own medals. Its server replays every raid, so the stats can be trusted; medals earned
+  // as a guest come from a save the player can edit, so only two that need level 30 (guests stop at 15) count here.
+  {
+    key: "exfil.first-out",
+    category: "exfil",
+    title: { de: "Noch am Leben", en: "Still Breathing" },
+    description: { de: "Komm in Exfil zum ersten Mal lebend aus einem Raid zurück.", en: "Make it out of a raid alive in Exfil for the first time." },
+    icon: "DoorOpen",
+    xp: 25,
+    credits: 10,
+    rule: { type: "stat", key: "exfil.extractions", gte: 1 },
+  },
+  {
+    key: "exfil.out-10",
+    category: "exfil",
+    title: { de: "Stammkunde", en: "Regular Customer" },
+    description: { de: "Komm in Exfil aus 10 Raids lebend zurück.", en: "Make it out of 10 raids alive in Exfil." },
+    icon: "DoorOpen",
+    xp: 50,
+    credits: 20,
+    rule: { type: "stat", key: "exfil.extractions", gte: 10 },
+  },
+  {
+    key: "exfil.out-50",
+    category: "exfil",
+    title: { de: "Dauerkarte", en: "Season Ticket" },
+    description: { de: "Komm in Exfil aus 50 Raids lebend zurück.", en: "Make it out of 50 raids alive in Exfil." },
+    icon: "DoorOpen",
+    xp: 150,
+    credits: 40,
+    rule: { type: "stat", key: "exfil.extractions", gte: 50 },
+  },
+  {
+    key: "exfil.kills-100",
+    category: "exfil",
+    title: { de: "Hitzige Debatte", en: "Heated Debate" },
+    description: { de: "Schalte in Exfil 100 Gegner aus.", en: "Eliminate 100 hostiles in Exfil." },
+    icon: "Crosshair",
+    xp: 100,
+    credits: 25,
+    rule: { type: "stat", key: "exfil.kills", gte: 100 },
+  },
+  {
+    key: "exfil.boss-50",
+    category: "exfil",
+    title: { de: "Mittleres Management", en: "Middle Management" },
+    description: { de: "Besiege in Exfil 50 Bosse.", en: "Defeat 50 bosses in Exfil." },
+    icon: "Network",
+    xp: 250,
+    credits: 60,
+    rule: { type: "stat", key: "exfil.bosses", gte: 50 },
+  },
+  {
+    key: "exfil.map-helix",
+    category: "exfil",
+    title: { de: "Betriebsausflug", en: "Company Tour" },
+    description: { de: "Überlebe in Exfil den Helix Vault.", en: "Survive the Helix Vault in Exfil." },
+    icon: "Biohazard",
+    xp: 200,
+    credits: 50,
+    rule: { type: "achievement", key: "exfil.map_helix" },
+  },
+  {
+    key: "exfil.boss-voss",
+    category: "exfil",
+    title: { de: "Kündigungsgespräch", en: "Exit Interview" },
+    description: { de: "Schalte in Exfil Direktor Voss aus.", en: "Put down Director Voss in Exfil." },
+    icon: "FlaskConical",
+    xp: 250,
+    credits: 60,
+    rule: { type: "achievement", key: "exfil.boss_voss" },
   },
   // Community (cross-app)
   {

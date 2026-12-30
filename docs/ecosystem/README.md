@@ -15,7 +15,7 @@ One Tretu account, one platform, many apps. This folder documents how they fit t
 |---|---|---|
 | **tretu.de** (this repo) | `src/` | Community hub, internal game-server dashboard, **platform API** (`/api/v1`: profiles, badges, wallet, friends, presence, notifications), the **status page** (`/status`) and the **one legal home** (`/impressum`, `/datenschutz`, `/agb`) for every service |
 | **auth.tretu.de** | `auth/` in this repo | OpenID Connect provider: the Tretu-Konto, account page `/konto`, admin API for account links |
-| **Saga, Play, Hollowmere, Minecraft dashboard** | own repos | sign in with the Tretu-Konto, report events, use the wallet, link their footer to tretu.de's legal pages |
+| **Saga, Play, Hollowmere, Minecraft dashboard, Exfil** | own repos | sign in with the Tretu-Konto, report events, use the wallet (not Exfil), link their footer to tretu.de's legal pages |
 
 ## Flows in one picture
 

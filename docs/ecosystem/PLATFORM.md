@@ -64,7 +64,7 @@ avatar only. Owners without Steam see "Steam verbinden" (→ Mein Konto) when `T
 - XP (app XP capped per user, app and Europe/Berlin day; badge XP uncapped): game played 10, win +15,
   `completed` +40, achievement 25; stats: `saga.turns` 2/turn, `saga.worlds.created` 10,
   `saga.characters.created` 10, `hollowmere.creatures.befriended` 15, `hollowmere.days.played` 10,
-  `minecraft.playtime.minutes`, `city.playtime.minutes` and `clumsycove.playtime.minutes` 1 XP per 5 min (computed on the running total, no rounding
+  `minecraft.playtime.minutes`, `city.playtime.minutes`, `clumsycove.playtime.minutes` and `exfil.playtime.minutes` 1 XP per 5 min (computed on the running total, no rounding
   loss).
 - Level curve: level L → L+1 costs 100·L XP; total for level L = 50·L·(L−1) (L2 100, L5 1000, L10 4500).
   A higher level emits `level.up {level}` and a `level` notification.
@@ -147,6 +147,13 @@ Sign rules: `spend` must be negative, `adjust` may be negative, all other kinds 
 | `clumsycove.island-2` | Neues Ufer, neues Chaos / New Shore, Same Chaos | achievement `clumsycove.island-2` | Sailboat | 0 | 0 |
 | `clumsycove.island-5` | Inselsammler / Island Collector | achievement `clumsycove.island-5` | Map | 0 | 0 |
 | `clumsycove.rocket-launch` | Leuchtturm hebt ab / Lighthouse Lift-Off | achievement `clumsycove.rocket-launch` | TowerControl | 0 | 0 |
+| `exfil.first-out` | Noch am Leben / Still Breathing | `exfil.extractions` ≥ 1 | DoorOpen | 25 | 10 |
+| `exfil.out-10` | Stammkunde / Regular Customer | `exfil.extractions` ≥ 10 | DoorOpen | 50 | 20 |
+| `exfil.out-50` | Dauerkarte / Season Ticket | `exfil.extractions` ≥ 50 | DoorOpen | 150 | 40 |
+| `exfil.kills-100` | Hitzige Debatte / Heated Debate | `exfil.kills` ≥ 100 | Crosshair | 100 | 25 |
+| `exfil.boss-50` | Mittleres Management / Middle Management | `exfil.bosses` ≥ 50 | Network | 250 | 60 |
+| `exfil.map-helix` | Betriebsausflug / Company Tour | achievement `exfil.map_helix` | Biohazard | 200 | 50 |
+| `exfil.boss-voss` | Kündigungsgespräch / Exit Interview | achievement `exfil.boss_voss` | FlaskConical | 250 | 60 |
 | `wins-10` | Siegesserie / Winning Streak | sum of `*.games.won` ≥ 10 | Medal | 100 | 25 |
 | `wins-50` | Champion / Champion | sum of `*.games.won` ≥ 50 | Crown | 250 | 50 |
 | `wins-250` | Legende / Legend | sum of `*.games.won` ≥ 250 | Gem | 500 | 100 |
@@ -156,7 +163,9 @@ Sign rules: `spend` must be negative, `adjust` may be negative, all other kinds 
 | `friends-25` | Netzwerker / Networker | `tretu.friends` ≥ 25 | Network | 200 | 50 |
 | `early-supporter` | Früher Unterstützer / Early Supporter | account created ≤ `TRETU_EARLY_SUPPORTER_UNTIL` | Rocket | 100 | 100 |
 
-Clumsy Cove's badges give nothing: their data comes from the player's PC and can be faked.
+Clumsy Cove's badges give nothing: their data comes from the player's PC and can be faked. Exfil's badges carry the names
+of the game's own medals; its server replays every raid before it counts. Medals earned as a guest come from a save the
+player can edit, so achievement rules use only two that need level 30 (guests stop at level 15).
 
 ## Webhooks, jobs and the worker
 

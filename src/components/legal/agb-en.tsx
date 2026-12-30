@@ -26,7 +26,7 @@ export function AgbEn() {
           <li>
             These general terms and conditions of use (“terms”) apply to the use of all services of the {OPERATOR.brand} brand,
             in particular {SERVICES.hub} with the Tretu platform, the Tretu account ({SERVICES.auth}), Saga ({SERVICES.saga}), Tretu
-            Play ({SERVICES.play}), Hollowmere ({SERVICES.hollowmere} and game apps), the Minecraft server with its dashboard (
+            Play ({SERVICES.play}), Hollowmere ({SERVICES.hollowmere} and game apps), Exfil ({SERVICES.exfil}), the Minecraft server with its dashboard (
             {SERVICES.minecraft}) and our TeamSpeak and Discord servers (together “services”), and to Tretu Credits.
           </li>
           <li>
@@ -343,6 +343,14 @@ export function AgbEn() {
             have no real-world value, cannot be bought with real money and cannot be paid out, sold or exchanged outside the game.
             The in-game casino simulates games of chance with play money and is not gambling. In co-op, the host decides who may join
             their world. AI helpers you connect with a token act on your behalf; you can revoke tokens at any time.
+          </P>
+        </Sub>
+        <Sub title="Exfil">
+          <P>
+            In-game money (₽), equipment, loot and all other in-game values exist only in the game and are not Tretu Credits. They
+            have no real-world value, cannot be bought with real money and cannot be paid out, sold or exchanged outside the game. On
+            the flea market you trade with other players using in-game money only. You can lose equipment you take into a raid; that
+            is part of the game.
           </P>
         </Sub>
         <Sub title="Minecraft server">

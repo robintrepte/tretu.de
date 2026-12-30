@@ -30,6 +30,7 @@ function load(out) {
     mc: env("mc-dashboard/.env"),
     city: env("city/.env"),
     clumsycove: env("clumsycove/.env"),
+    exfil: env("exfil/.env.local"),
     roles: env("postgres/roles.env"),
     nakamaYaml: readFileSync(path.join(out, "hollowmere/local.yml"), "utf8"),
   };
@@ -57,7 +58,7 @@ test("one TRETU_APP_SECRET per app, identical in TRETU_APPS_JSON on tretu.de and
   const secrets = Object.values(apps).map((a) => a.secret);
   assert.equal(new Set(secrets).size, secrets.length, "all different");
   for (const secret of secrets) assert.ok(secret.length >= 32);
-  for (const env of [files.saga, files.play, files.mc, files.city]) assert.equal(env.TRETU_PLATFORM_URL, "https://tretu.de");
+  for (const env of [files.saga, files.play, files.mc, files.city, files.exfil]) assert.equal(env.TRETU_PLATFORM_URL, "https://tretu.de");
   assert.equal(files.saga.TRETU_APP_ID, "saga");
   // The Tretu server's Saga storage, the default of Saga's nginx file ($saga_storage).
   assert.equal(files.saga.STORAGE_DIR, "/var/www/saga.tretu.de/public/images");
@@ -71,6 +72,10 @@ test("one TRETU_APP_SECRET per app, identical in TRETU_APPS_JSON on tretu.de and
   assert.equal(apps.clumsycove.webhook, "https://cove.tretu.de/api/tretu/webhook");
   assert.equal(files.clumsycove.TRETU_APP_ID, "clumsycove");
   assert.equal(files.clumsycove.TRETU_PLATFORM_URL, "https://tretu.de");
+  assert.equal(apps.exfil.secret, files.exfil.TRETU_APP_SECRET);
+  assert.equal(apps.exfil.webhook, "https://exfil.tretu.de/api/tretu/webhook");
+  assert.equal(files.exfil.TRETU_APP_ID, "exfil");
+  assert.equal(files.exfil.TRETU_LEGAL_URL, "https://tretu.de");
 });
 
 test("TRETU_OAUTH_CLIENTS_JSON matches every client's id, secret, redirect and post-logout URI", () => {
@@ -81,6 +86,7 @@ test("TRETU_OAUTH_CLIENTS_JSON matches every client's id, secret, redirect and p
     play: [files.play, "https://play.tretu.de/api/auth/oauth2/callback/tretu", "https://play.tretu.de/"],
     "mc-dashboard": [files.mc, "https://mc.tretu.de/auth/callback", "https://mc.tretu.de/"],
     city: [files.city, "https://city.tretu.de/auth/callback", "https://city.tretu.de/"],
+    exfil: [files.exfil, "https://exfil.tretu.de/api/auth/oauth2/callback/tretu", "https://exfil.tretu.de/"],
   };
   for (const [id, [env, redirect, logout]] of Object.entries(expect)) {
     assert.equal(clients[id].type, "confidential");
@@ -98,6 +104,9 @@ test("TRETU_OAUTH_CLIENTS_JSON matches every client's id, secret, redirect and p
   assert.equal(files.mc.PUBLIC_URL, "https://mc.tretu.de");
   assert.equal(files.city.CITY_PUBLIC_URL, "https://city.tretu.de");
   assert.equal(clients.city.name, "Tretu City");
+  assert.equal(files.exfil.BETTER_AUTH_URL, "https://exfil.tretu.de");
+  assert.equal(files.exfil.NEXT_PUBLIC_SITE_URL, "https://exfil.tretu.de");
+  assert.equal(clients.exfil.name, "Exfil");
   assert.deepEqual(clients.hollowmere, {
     type: "public",
     name: "Hollowmere",
@@ -128,6 +137,7 @@ test("database URLs use one role per app with the passwords from roles.env", () 
     [files.play.DATABASE_URL, "play", "play"],
     [files.mc.DATABASE_URL, "mc_dashboard", "mc_dashboard"],
     [files.city.DATABASE_URL, "city", "city"],
+    [files.exfil.DATABASE_URL, "exfil", "exfil"],
     [files.auth.LEGACY_SAGA_DATABASE_URL, "tretu_legacy_reader", "saga"],
     [files.auth.LEGACY_PLAY_DATABASE_URL, "tretu_legacy_reader", "play"],
     [files.auth.LEGACY_TRETU_DATABASE_URL, "tretu_legacy_reader", "tretu_web"],
@@ -147,7 +157,7 @@ test("database URLs use one role per app with the passwords from roles.env", () 
 
 test("Nakama http_key equals NAKAMA_HTTP_KEY; session secrets are long and distinct", () => {
   assert.match(files.nakamaYaml, new RegExp(`http_key: "${files.hollowmere.NAKAMA_HTTP_KEY}"`));
-  const secrets = [files.web.AUTH_SECRET, files.auth.BETTER_AUTH_SECRET, files.saga.AUTH_SECRET, files.play.BETTER_AUTH_SECRET];
+  const secrets = [files.web.AUTH_SECRET, files.auth.BETTER_AUTH_SECRET, files.saga.AUTH_SECRET, files.play.BETTER_AUTH_SECRET, files.exfil.BETTER_AUTH_SECRET];
   for (const s of secrets) assert.ok(s.length >= 32);
   assert.equal(new Set(secrets).size, secrets.length);
 });
@@ -174,7 +184,7 @@ test("files are mode 600 in 700 directories; nothing secret is printed", () => {
   assert.equal(statSync(out).mode & 0o777, 0o700);
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
   const all = walk(out);
-  assert.equal(all.length, 11);
+  assert.equal(all.length, 12);
   for (const file of all) {
     assert.equal(statSync(file).mode & 0o777, 0o600, file);
     assert.equal(statSync(path.dirname(file)).mode & 0o777, 0o700, path.dirname(file));
@@ -228,8 +238,20 @@ test("--import keeps a running app's secrets and settings and feeds them into th
   assert.ok(!raw.includes("old-google-secret"));
 });
 
+test("--import exfil keeps the secrets of a server where Exfil already runs", () => {
+  const live = { BETTER_AUTH_SECRET: "existing-exfil-session-secret-0123456789", TRETU_APP_SECRET: "existing-exfil-app-secret-0123456789", TRETU_AUTH_CLIENT_SECRET: "existing-exfil-client-secret-0123456789" };
+  const existing = path.join(tmp, "exfil.env");
+  writeFileSync(existing, Object.entries(live).map(([k, v]) => `${k}=${v}`).join("\n"));
+  const dir = path.join(tmp, "imported-exfil");
+  assert.equal(run(["--out", dir, "--import", `exfil=${existing}`]).code, 0);
+  const env = load(dir);
+  for (const [key, value] of Object.entries(live)) assert.equal(env.exfil[key], value, key);
+  for (const app of [env.web, env.auth]) assert.equal(JSON.parse(app.TRETU_APPS_JSON).exfil.secret, live.TRETU_APP_SECRET);
+  assert.equal(JSON.parse(env.auth.TRETU_OAUTH_CLIENTS_JSON).exfil.secret, live.TRETU_AUTH_CLIENT_SECRET);
+});
+
 test("Tretu-Konto only: TRETU_AUTH_* filled for every app, no setting of a removed sign-in method left", () => {
-  for (const [app, env] of Object.entries({ "tretu-web": files.web, saga: files.saga, play: files.play, "mc-dashboard": files.mc, city: files.city })) {
+  for (const [app, env] of Object.entries({ "tretu-web": files.web, saga: files.saga, play: files.play, "mc-dashboard": files.mc, city: files.city, exfil: files.exfil })) {
     assert.equal(env.TRETU_AUTH_ISSUER, "https://auth.tretu.de", app);
     assert.equal(env.TRETU_AUTH_CLIENT_ID, app);
     assert.ok(env.TRETU_AUTH_CLIENT_SECRET.length >= 32, app);
@@ -253,19 +275,19 @@ test("other domains (staging) produce matching hosts", () => {
   const web = parseEnv(built.find((f) => f.app === "tretu-web").content);
   assert.deepEqual(
     JSON.parse(web.TRETU_STATUS_TARGETS_JSON).map((t) => t.url),
-    ["https://staging.tretu.de", "https://auth.staging.tretu.de", "https://saga.staging.tretu.de", "https://play.staging.tretu.de", "https://hollowmere.staging.tretu.de", "https://mc.staging.tretu.de", "https://city.staging.tretu.de", "https://cove.staging.tretu.de"].map((h) => `${h}/api/health`)
+    ["https://staging.tretu.de", "https://auth.staging.tretu.de", "https://saga.staging.tretu.de", "https://play.staging.tretu.de", "https://hollowmere.staging.tretu.de", "https://mc.staging.tretu.de", "https://city.staging.tretu.de", "https://cove.staging.tretu.de", "https://exfil.staging.tretu.de"].map((h) => `${h}/api/health`)
   );
   assert.throws(() => main(["--out", tmp, "--domain", "not a domain"], () => {}));
 });
 
 test("status targets: one /api/health per service, no analytics or status host left", () => {
   const targets = JSON.parse(files.web.TRETU_STATUS_TARGETS_JSON);
-  assert.deepEqual(targets.map((t) => t.id), ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"]);
+  assert.deepEqual(targets.map((t) => t.id), ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove", "exfil"]);
   for (const t of targets) assert.match(t.url, /^https:\/\/([a-z]+\.)?tretu\.de\/api\/health$/);
   assert.equal(files.web.TRETU_STATUS_DISCORD_WEBHOOK_URL, "");
   assert.equal(files.web.TRETU_STATUS_MINECRAFT, "mc.tretu.de:25565");
   assert.equal(files.web.TRETU_STATUS_CERT_HOSTS, "map.tretu.de,mcp.hollowmere.tretu.de");
-  for (const env of [files.web, files.auth, files.saga, files.play, files.mc, files.city, files.clumsycove]) {
+  for (const env of [files.web, files.auth, files.saga, files.play, files.mc, files.city, files.clumsycove, files.exfil]) {
     for (const key of Object.keys(env)) assert.doesNotMatch(key, /UMAMI/);
     for (const value of Object.values(env)) assert.doesNotMatch(value, /stats\.tretu|status\.tretu/);
   }

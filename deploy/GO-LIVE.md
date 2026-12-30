@@ -13,6 +13,7 @@ Every step says how to check it and how to roll it back. Each app's own deploy d
 | Hollowmere (Nakama + web + MCP relay) | hollowmere.tretu.de, mcp.hollowmere.tretu.de | [hollowmere HOSTING.md](https://github.com/robintrepte/hollowmere/blob/main/HOSTING.md) |
 | Minecraft dashboard + map | mc.tretu.de, map.tretu.de | [tretu-minecraft README.md](https://github.com/robintrepte/tretu-minecraft/blob/main/README.md) |
 | Tretu City | city.tretu.de | [city.tretu.de DEPLOY.md](https://github.com/robintrepte/city.tretu.de/blob/main/DEPLOY.md) |
+| Exfil | exfil.tretu.de | [exfil DEPLOY.md](https://github.com/robintrepte/exfil/blob/main/DEPLOY.md) |
 | Clumsy Cove (service on another machine) | cove.tretu.de | step 7.7 |
 | Status page (part of tretu.de) | tretu.de/status | [DEPLOY.md](../DEPLOY.md#status-page-tretudestatus) |
 
@@ -54,7 +55,7 @@ nginx file is `/var/www/letsencrypt` (`certbot certonly --webroot -w /var/www/le
 | Type | Name | Value |
 |---|---|---|
 | A / AAAA | `tretu.de`, `www` | `$IP` / `$IP6` |
-| A / AAAA | `auth`, `saga`, `play`, `hollowmere`, `mcp.hollowmere`, `mc`, `map`, `city` | `$IP` / `$IP6` |
+| A / AAAA | `auth`, `saga`, `play`, `hollowmere`, `mcp.hollowmere`, `mc`, `map`, `city`, `exfil` | `$IP` / `$IP6` |
 
 There is no analytics or status host: remove old `stats` / `status` records if they exist (the status page is
 https://tretu.de/status).
@@ -62,7 +63,7 @@ https://tretu.de/status).
 Check (every line must end in `$IP`):
 
 ```bash
-for h in tretu.de www auth saga play hollowmere mcp.hollowmere mc map city; do
+for h in tretu.de www auth saga play hollowmere mcp.hollowmere mc map city exfil; do
   [ "$h" = tretu.de ] || h="$h.tretu.de"; printf '%-26s %s\n' "$h" "$(dig +short A "$h" | tail -n 1)"
 done
 ```
@@ -93,8 +94,8 @@ node deploy/scripts/generate-secrets.mjs --out /root/tretu-secrets \
 ```
 
 - Writes `/root/tretu-secrets/` (mode 700, files 600): `tretu-web/.env.local`, `tretu-auth/.env`, `saga/.env`,
-  `play/.env`, `hollowmere/server.env` + `hollowmere/local.yml`, `mc-dashboard/.env`, `city/.env`, `clumsycove/.env`,
-  `postgres/roles.env` and the state file `tretu-secrets.json`. Nothing secret is printed.
+  `play/.env`, `hollowmere/server.env` + `hollowmere/local.yml`, `mc-dashboard/.env`, `city/.env`, `exfil/.env.local`,
+  `clumsycove/.env`, `postgres/roles.env` and the state file `tretu-secrets.json`. Nothing secret is printed.
 - Templates of all of them: [deploy/env/](env/). Values marked `external` (auth's Discord/Google/Apple OAuth apps, SES,
   OpenAI, Replicate, ElevenLabs, TMDB, TeamSpeak ServerQuery, Discord bots, status Discord webhook) are filled in by
   hand now. The apps have no Discord/Google OAuth apps of their own any more: those sign-ins live in auth.tretu.de.
@@ -110,7 +111,7 @@ app has its Tretu-Konto settings (no output = good):
 
 ```bash
 cd /root/tretu-secrets
-for f in tretu-web/.env.local saga/.env play/.env mc-dashboard/.env city/.env; do
+for f in tretu-web/.env.local saga/.env play/.env mc-dashboard/.env city/.env exfil/.env.local; do
   for k in TRETU_AUTH_ISSUER TRETU_AUTH_CLIENT_ID TRETU_AUTH_CLIENT_SECRET; do grep -q "^$k=." "$f" || echo "MISSING $k in $f"; done
 done
 grep -q '"TRETU_AUTH_ISSUER=https://auth\.' hollowmere/local.yml || echo "MISSING TRETU_AUTH_ISSUER in hollowmere/local.yml"
@@ -129,7 +130,7 @@ sudo -u postgres /srv/tretu/deploy/scripts/create-databases.sh --passwords /tmp/
 shred -u /tmp/tretu-roles.env
 ```
 
-- Creates `tretu_web`, `tretu_auth`, `saga`, `play`, `mc_dashboard`, `city`, `nakama` (owner = same-named role,
+- Creates `tretu_web`, `tretu_auth`, `saga`, `play`, `mc_dashboard`, `city`, `exfil`, `nakama` (owner = same-named role,
   LOGIN only, CONNECT revoked from PUBLIC) and the read-only `tretu_legacy_reader` for auth's legacy import.
 - **Existing databases** owned by another role (e.g. Play's old `tretu` role) are reported as `SKIPPED`. Either keep
   that app's existing `DATABASE_URL` (edit the generated env file), or hand the data to the new role inside that
@@ -167,13 +168,13 @@ Check: `sudo -u postgres /srv/tretu/deploy/scripts/pg-restore-test.sh` → `rest
 ## 6. nginx and certificates
 
 ```bash
-# every repo's site files (tretu, tretu/auth, adventure.ai, play, hollowmere, tretu-minecraft, city.tretu.de)
+# every repo's site files (tretu, tretu/auth, adventure.ai, play, hollowmere, tretu-minecraft, city.tretu.de, exfil)
 /srv/tretu/deploy/scripts/check-nginx.sh /srv/tretu/deploy/nginx/*.conf /srv/tretu/auth/deploy/nginx/*.conf \
   /srv/saga/deploy/nginx/*.conf /srv/play/deploy/nginx/*.conf /srv/hollowmere/deploy/nginx/*.conf /srv/tretu-minecraft/deploy/nginx/*.conf \
-  /srv/city/deploy/nginx/*.conf
+  /srv/city/deploy/nginx/*.conf /srv/exfil/deploy/nginx/*.conf
 cp <those files> /etc/nginx/sites-available/ && ln -s /etc/nginx/sites-available/<host>.conf /etc/nginx/sites-enabled/
 certbot --nginx -d tretu.de -d www.tretu.de        # then once per host: auth, saga, play, hollowmere,
-                                                   # mcp.hollowmere, mc, map, city
+                                                   # mcp.hollowmere, mc, map, city, exfil
 nginx -t && systemctl reload nginx && certbot renew --dry-run
 ```
 
@@ -194,7 +195,7 @@ Before installing an app's env file (here and in 7.5), check its Tretu-Konto set
 good):
 
 ```bash
-for f in /srv/tretu/.env.local /srv/saga/.env /srv/play/.env /srv/tretu-minecraft/dashboard/.env /srv/city/.env; do
+for f in /srv/tretu/.env.local /srv/saga/.env /srv/play/.env /srv/tretu-minecraft/dashboard/.env /srv/city/.env /srv/exfil/.env.local; do
   [ -f "$f" ] || continue
   for k in TRETU_AUTH_ISSUER TRETU_AUTH_CLIENT_ID TRETU_AUTH_CLIENT_SECRET; do grep -q "^$k=." "$f" || echo "MISSING $k in $f"; done
 done
@@ -284,7 +285,7 @@ npm run admin -- merge <from> <into> --yes    # merge; the platform moves wallet
 
 ### 7.5 Switch the apps on, one at a time
 
-Only after 7.2 and 7.4 are complete. Order: **tretu.de login → Saga → Play → Minecraft dashboard → Hollowmere → Tretu City**. For
+Only after 7.2 and 7.4 are complete. Order: **tretu.de login → Saga → Play → Minecraft dashboard → Hollowmere → Tretu City → Exfil**. For
 each: backup, check `TRETU_AUTH_*` (7, above), install the env file, deploy its Tretu-only version per its doc, smoke,
 sign in with a test Tretu-Konto and with an old local account (it must land on the old account through the
 `legacy_ids` claim), then the next one.
@@ -303,6 +304,7 @@ delivered. `npm run platform:outbox -- status` shows the backlog per app, `-- re
 | Minecraft dashboard | `mc-dashboard/.env` → `/srv/tretu-minecraft/dashboard/.env`, `npm ci --omit=dev && npm run migrate`, reload ([README](https://github.com/robintrepte/tretu-minecraft/blob/main/README.md)) | `smoke.sh --only mc`, Tretu login, "Minecraft verknüpfen" | same for `mc-dashboard` |
 | Hollowmere | `hollowmere/server.env` → `server/.env`, `hollowmere/local.yml` → `server/nakama/local.yml`, `nakama.sh check`, reload ([HOSTING.md](https://github.com/robintrepte/hollowmere/blob/main/HOSTING.md) §5, §10) | `smoke.sh --only hollowmere`, Tretu sign-in in the web build | previous `local.yml`, reload |
 | Tretu City | checkout in `/srv/city`, `city/.env` → `/srv/city/.env`, `npm ci && npm run build`, `pm2 start ecosystem.config.cjs` (`city.tretu.de` on 127.0.0.1:3060), nginx `deploy/nginx/city.tretu.de.conf` ([DEPLOY.md](https://github.com/robintrepte/city.tretu.de/blob/main/DEPLOY.md)) | `smoke.sh --only city`, Tretu login (new app: no old accounts), `--webhook-test city` | `pm2 stop city.tretu.de` (a new app, nothing to restore) |
+| Exfil | checkout in `/srv/exfil`, `exfil/.env.local` → `/srv/exfil/.env.local`, `npm ci && npm run db:migrate && npm run build`, `pm2 start ecosystem.config.cjs` (`exfil` on 127.0.0.1:3018), nginx `deploy/nginx/exfil.tretu.de.conf` ([DEPLOY.md](https://github.com/robintrepte/exfil/blob/main/DEPLOY.md)) | `smoke.sh --only exfil`, Tretu login (new app: no old accounts), `--webhook-test exfil` | `pm2 stop exfil` (a new app, nothing to restore) |
 
 Then the optional parts in `/srv/tretu/.env.local`: web push (VAPID keys are already set), Discord bot +
 `TRETU_BADGE_DISCORD_ROLES_JSON`, `TS_QUERY_*` + `TRETU_BADGE_TS_GROUPS_JSON` → `pm2 reload ecosystem.config.cjs --update-env`.
@@ -354,6 +356,28 @@ Check: `smoke.sh --only clumsycove`, `npm run smoke -- --webhook-test clumsycove
 sign in from the game, playtime shows up in the profile.
 **Rollback:** restore the `.before-cove` files and reload both; auth disables the client at boot. The game keeps working
 without an account.
+
+### 7.8 Exfil on an ecosystem that is already live
+
+Exfil (exfil.tretu.de) was put on the server before this release knew it: checkout, database, nginx, its client on
+auth.tretu.de and its webhook already exist. **Do not generate new secrets for it.** What is left:
+
+1. Deploy this release of tretu.de (7.1: web **and** `tretu-platform-worker`; no migration) and of auth (7.2: only names
+   and texts). Until then the platform's own lists (status page, badges, admin) do not show Exfil.
+2. Check without printing secrets that both lists know the app: `exfil` in `TRETU_APPS_JSON` in `/srv/tretu/.env.local`
+   and in `/srv/tretu/auth/.env`, and in `TRETU_OAUTH_CLIENTS_JSON` in `/srv/tretu/auth/.env`:
+   `grep -c '"exfil"' /srv/tretu/.env.local /srv/tretu/auth/.env` (no `0`).
+3. If `TRETU_STATUS_TARGETS_JSON` is set in `/srv/tretu/.env.local`, it replaces the built-in list: add
+   `{"id":"exfil","url":"https://exfil.tretu.de/api/health"}`, then `pm2 reload ecosystem.config.cjs --update-env`.
+4. Backup: `exfil` is now in the default list of `pg-backup.sh`. If `BACKUP_DATABASES` is set on the server, add it there.
+   Check with one run that `exfil` is listed as saved, not `SKIPPED`.
+5. Whenever step 3 (secrets) runs again, add `--import exfil=/srv/exfil/.env.local`: without it the script makes up new
+   secrets for Exfil. `DATABASE_URL` is always rendered from the generated password, so keep the live line (and leave
+   `exfil` out of step 4, or its role gets the new password).
+
+Check: `smoke.sh --only exfil`, `npm run smoke -- --webhook-test exfil --only webhook` (in `/srv/tretu`) PASSes, Exfil is
+listed on `/status`, a finished raid of a signed-in player shows up in the profile on tretu.de.
+**Rollback:** the previous release of tretu.de and auth; Exfil itself keeps running, its events wait in its own outbox.
 
 ## 8. Verification
 

@@ -302,6 +302,52 @@ test("Clumsy Cove: playtime gives XP; its badges come without credits or badge X
   }
 });
 
+test("Exfil: raids, verified stats and two level-30 medals give badges; other medals only XP", async () => {
+  const secret = "exfil-secret-0123456789abcdef";
+  const before = process.env.TRETU_APPS_JSON;
+  process.env.TRETU_APPS_JSON = JSON.stringify({ ...JSON.parse(before ?? "{}"), exfil: { secret, webhook: "https://exfil.test/api/tretu/webhook" } });
+  try {
+    const sub = uuid();
+    await seedUser(sub, "exa");
+    const send = async (body: unknown) => {
+      const res = await postEvents(await signedRequest("exfil", "POST", "/api/v1/events", body, { secret }), ctx());
+      return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+    };
+    const raid = (result: string) => envelope("exfil", sub, "game.finished", { game: "raid", result, mode: "solo", durationSec: 900 });
+    const stat = (key: string, by: number) => envelope("exfil", sub, "stat.increment", { key: `exfil.${key}`, by });
+    // The exact shape of Exfil's src/server/tretu/events.ts.
+    const res = await send({
+      events: [
+        raid("win"),
+        raid("loss"),
+        stat("extractions", 1),
+        stat("kills", 100),
+        stat("bosses", 1),
+        stat("playtime.minutes", 60),
+        envelope("exfil", sub, "achievement.unlocked", { key: "exfil.first_out", title: "Still Breathing" }),
+        envelope("exfil", sub, "achievement.unlocked", { key: "exfil.boss_voss", title: "Exit Interview" }),
+      ],
+    });
+    assert.equal(res.status, 202);
+    assert.equal(res.body.accepted, 8);
+    assert.equal((await send(envelope("exfil", sub, "stat.increment", { key: "city.roads.km", by: 1 }))).body.error, "invalid_key");
+
+    const stats = await getStats(platformDb, sub);
+    assert.equal(stats["exfil.raid.played"], 2);
+    assert.equal(stats["exfil.raid.won"], 1);
+    const keys = async () => (await badgeRows(sub)).map((b) => b.badgeKey).sort();
+    assert.deepEqual(await keys(), ["exfil.boss-voss", "exfil.first-out", "exfil.kills-100"]);
+    const [progress] = await platformDb.select().from(platformUserProgress).where(eq(platformUserProgress.sub, sub));
+    // Two raids (10 + 15 for the win, 10), 60 minutes = 12, two medals = 25 each, badges 250 + 25 + 100.
+    assert.equal(progress.xp, 25 + 10 + 12 + 50 + 375);
+
+    await send({ events: [stat("extractions", 49), stat("bosses", 49), envelope("exfil", sub, "achievement.unlocked", { key: "exfil.map_helix", title: "Company Tour" })] });
+    assert.deepEqual(await keys(), ["boss-50", "boss-voss", "first-out", "kills-100", "map-helix", "out-10", "out-50"].map((k) => `exfil.${k}`));
+  } finally {
+    process.env.TRETU_APPS_JSON = before;
+  }
+});
+
 test("Tretu City: grown buildings, road kilometres and population achievements give City badges", async () => {
   const secret = "city-secret-0123456789abcdef";
   const before = process.env.TRETU_APPS_JSON;

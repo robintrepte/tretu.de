@@ -12,7 +12,7 @@ export const DATENSCHUTZ_TOC_EN = [
   { id: "einbindungen", title: "Embedded third-party content" },
   { id: "saga", title: "Saga" },
   { id: "play", title: "Tretu Play" },
-  { id: "hollowmere", title: "Hollowmere and Clumsy Cove" },
+  { id: "hollowmere", title: "Hollowmere, Clumsy Cove and Exfil" },
   { id: "minecraft", title: "Minecraft server and dashboard" },
   { id: "teamspeak-discord", title: "TeamSpeak, Discord and social networks" },
   { id: "game-server", title: "Game server dashboard (team)" },
@@ -58,6 +58,7 @@ export function DatenschutzEn() {
           <li>the browser game collection Tretu Play at {SERVICES.play},</li>
           <li>the game Hollowmere (website {SERVICES.hollowmere}, web version and desktop apps),</li>
           <li>the desktop game Clumsy Cove and its online service at {SERVICES.cove},</li>
+          <li>the browser game Exfil at {SERVICES.exfil},</li>
           <li>the Tretu Minecraft server and its dashboard at {SERVICES.minecraft},</li>
           <li>the status page of our services ({SERVICES.status}),</li>
           <li>our community servers on TeamSpeak and Discord and our social media profiles.</li>
@@ -79,8 +80,8 @@ export function DatenschutzEn() {
             We only use strictly necessary cookies and storage. Content from Twitch and Discord only loads when you click on it.
           </li>
           <li>
-            Your Tretu account signs you in to all services – the services have no other sign-in any more (guest access in Play
-            and Hollowmere stays). Each service only receives the details it needs to work.
+            Your Tretu account signs you in to all services – the services have no other sign-in any more (guest access in Play,
+            Hollowmere and Exfil stays). Each service only receives the details it needs to work.
           </li>
           <li>
             Some features use external providers, such as AI services in Saga, Stripe for payments or Amazon SES for system emails.
@@ -193,7 +194,7 @@ export function DatenschutzEn() {
             ],
             [
               "Other settings (local storage)",
-              "e.g. TRT avatars on tretu.de, sound and read-aloud settings in Play and Saga, local saves and settings in Hollowmere.",
+              "e.g. TRT avatars on tretu.de, sound and read-aloud settings in Play and Saga, local saves and settings in Hollowmere and Exfil, in Exfil also game files for playing offline.",
               "until you delete them",
             ],
           ]}
@@ -230,7 +231,7 @@ export function DatenschutzEn() {
         </Sub>
         <Sub title="Signing in to our services">
           <P>
-            All Tretu services ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove and the Minecraft dashboard) sign you in only via
+            All Tretu services ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove, Exfil and the Minecraft dashboard) sign you in only via
             “Sign in with your Tretu account”; the services no longer have their own passwords or sign-in via Discord, Google or
             Apple. When you sign in, the Tretu account transmits to the service via OpenID Connect your Tretu ID, username, display
             name, profile picture, email address with its verification status, language, roles, the IDs of linked accounts and –
@@ -479,7 +480,7 @@ export function DatenschutzEn() {
         </Sub>
       </Section>
 
-      <Section id="hollowmere" title="11. Hollowmere and Clumsy Cove">
+      <Section id="hollowmere" title="11. Hollowmere, Clumsy Cove and Exfil">
         <P>
           Hollowmere is a game for browsers and desktops. We run the website ({SERVICES.hollowmere}) and the game server on our
           server in Germany; as the game server we use the open-source software Nakama, which we operate ourselves. Offline, your
@@ -544,6 +545,44 @@ export function DatenschutzEn() {
           <P>
             The legal basis is the performance of the contract of use (Art. 6(1)(b) GDPR). If you delete your Tretu account, the
             service deletes all data relating to it.
+          </P>
+        </Sub>
+        <Sub title="Exfil">
+          <P>
+            Exfil ({SERVICES.exfil}) is a single-player game in the browser. A Tretu account is optional: if you play as a guest,
+            your save and settings stay in your browser. If you sign in, we store on our server:
+          </P>
+          <UL>
+            <li>
+              Account: Tretu ID, name, profile picture, email address and its verification status, language, a lock if there is one,
+              playtime and the time of your last activity, the sign-in tokens of the Tretu account, and sessions with IP address and
+              browser identifier (they expire at most 30 days after the last use).
+            </li>
+            <li>
+              Save: callsign, faction, progress, equipment and in-game money. If you move a guest save into your account, it is
+              added. During a raid we also store your game inputs so that the server can recalculate the result. We keep a replaced
+              save for 30 days.
+            </li>
+            <li>
+              Flea market: your offers with your name, visible to others, as well as purchases and sales. We delete closed offers
+              after 30 days, purchases and sales after 60 days.
+            </li>
+            <li>
+              Leaderboards and player card: name, profile picture, callsign, faction, level, statistics and medals are publicly
+              visible, as is the day you joined.
+            </li>
+            <li>
+              News about special raids: public with a shortened name (e.g. “Ka…x”), place, value of the loot and defeated boss, for
+              14 days.
+            </li>
+            <li>
+              Results of your raids, playtime and medals are sent to your profile on {SERVICES.hub} (section 7).
+            </li>
+          </UL>
+          <P>
+            The legal basis is the performance of the contract of use (Art. 6(1)(b) GDPR). If you delete your Tretu account, we
+            delete your Exfil account with its saves, offers, leaderboard entries and news entries; of purchases and sales, only
+            item, quantity, price and time remain until the 60 days are over, without reference to you.
           </P>
         </Sub>
       </Section>
@@ -655,7 +694,7 @@ export function DatenschutzEn() {
       <Section id="statistik" title="17. Statistics and status page">
         <Sub title="No analytics or tracking services">
           <P>
-            On {SERVICES.hub}, {SERVICES.auth}, in Saga, Hollowmere and the Minecraft dashboard we do not use any analytics or
+            On {SERVICES.hub}, {SERVICES.auth}, in Saga, Hollowmere, Exfil and the Minecraft dashboard we do not use any analytics or
             tracking tools (such as analytics scripts or tracking pixels), neither our own nor third-party ones. Tretu Play counts
             page views with its own statistics without cookies, which only store daily totals (<A href="#play">section 10</A>).
             Game statistics in Hollowmere are only collected with your consent (<A href="#hollowmere">section 11</A>).
@@ -726,6 +765,10 @@ export function DatenschutzEn() {
             ["Sessions", "until you sign out, at most 30 days (Play: 30 days)"],
             ["Accounts, profiles, saves, content", "until the account or the content is deleted"],
             ["Presence (online/playing)", "2 minutes after the last sign of life"],
+            [
+              "Exfil: replaced saves, closed offers, sales, news entries",
+              "30 days; 30 days; 60 days; 14 days",
+            ],
             ["Guest accounts (Play)", "automatically 30 days after the last session expired"],
             ["TeamSpeak usage / game server status data", "30 days or 2 days, without reference to persons"],
             [

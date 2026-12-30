@@ -1,4 +1,4 @@
-import { BookOpen, Box, Building2, Gamepad2, Leaf, TreePalm, type LucideIcon } from "lucide-react";
+import { BookOpen, Box, Building2, DoorOpen, Gamepad2, Leaf, TreePalm, type LucideIcon } from "lucide-react";
 
 import { formatNumber } from "@/lib/platform/format";
 import type { PlatformLocale, Translator } from "@/lib/platform/i18n-core";
@@ -95,6 +95,19 @@ export function buildStatCards(stats: Record<string, number>, t: Translator, loc
           value: t("profile.stats.clumsycove.hours", { hours: Math.floor(n("clumsycove.playtime.minutes") / 60) }),
         },
         { label: t("profile.stats.clumsycove.milestones"), value: fmt(n("clumsycove.achievements")) },
+      ],
+    });
+  }
+  if (n("exfil.playtime.minutes") + n("exfil.raid.played") > 0) {
+    cards.push({
+      key: "exfil",
+      title: t("apps.exfil"),
+      icon: DoorOpen,
+      items: [
+        { label: t("profile.stats.exfil.playtime"), value: t("profile.stats.exfil.hours", { hours: Math.floor(n("exfil.playtime.minutes") / 60) }) },
+        { label: t("profile.stats.exfil.raids"), value: fmt(n("exfil.raid.played")) },
+        { label: t("profile.stats.exfil.extractions"), value: fmt(n("exfil.extractions")) },
+        { label: t("profile.stats.exfil.bosses"), value: fmt(n("exfil.bosses")) },
       ],
     });
   }

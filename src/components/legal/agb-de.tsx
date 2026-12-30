@@ -26,7 +26,7 @@ export function AgbDe() {
           <li>
             Diese Allgemeinen Geschäfts- und Nutzungsbedingungen („Bedingungen“) gelten für die Nutzung aller Dienste der Marke{" "}
             {OPERATOR.brand}, insbesondere {SERVICES.hub} mit der Tretu-Plattform, das Tretu-Konto ({SERVICES.auth}), Saga (
-            {SERVICES.saga}), Tretu Play ({SERVICES.play}), Hollowmere ({SERVICES.hollowmere} und Spiel-Apps), den
+            {SERVICES.saga}), Tretu Play ({SERVICES.play}), Hollowmere ({SERVICES.hollowmere} und Spiel-Apps), Exfil ({SERVICES.exfil}), den
             Minecraft-Server mit Dashboard ({SERVICES.minecraft}) sowie unsere TeamSpeak- und Discord-Server (zusammen „Dienste“),
             und für die Tretu-Credits.
           </li>
@@ -355,6 +355,14 @@ export function AgbDe() {
             außerhalb des Spiels getauscht werden. Das Casino im Spiel simuliert Glücksspiele mit Spielgeld und ist kein Glücksspiel.
             Im Koop entscheidet der Host, wer seiner Welt beitreten darf. KI-Helfer, die du mit einem Token verbindest, handeln in
             deinem Namen; Tokens kannst du jederzeit widerrufen.
+          </P>
+        </Sub>
+        <Sub title="Exfil">
+          <P>
+            Spielgeld (₽), Ausrüstung, Beute und alle anderen Werte im Spiel gibt es nur im Spiel und sind keine Tretu-Credits. Sie
+            haben keinen realen Wert, können nicht mit echtem Geld gekauft und nicht ausgezahlt, verkauft oder außerhalb des Spiels
+            getauscht werden. Auf dem Flohmarkt handelst du mit anderen Spielern nur mit Spielgeld. Ausrüstung, die du in einen Raid
+            mitnimmst, kannst du dabei verlieren; das gehört zum Spiel.
           </P>
         </Sub>
         <Sub title="Minecraft-Server">

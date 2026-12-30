@@ -12,7 +12,7 @@ export const DATENSCHUTZ_TOC_DE = [
   { id: "einbindungen", title: "Eingebettete Inhalte Dritter" },
   { id: "saga", title: "Saga" },
   { id: "play", title: "Tretu Play" },
-  { id: "hollowmere", title: "Hollowmere und Clumsy Cove" },
+  { id: "hollowmere", title: "Hollowmere, Clumsy Cove und Exfil" },
   { id: "minecraft", title: "Minecraft-Server und Dashboard" },
   { id: "teamspeak-discord", title: "TeamSpeak, Discord und soziale Netzwerke" },
   { id: "game-server", title: "Game-Server-Dashboard (Team)" },
@@ -58,6 +58,7 @@ export function DatenschutzDe() {
           <li>die Browser-Spielesammlung Tretu Play unter {SERVICES.play},</li>
           <li>das Spiel Hollowmere (Website {SERVICES.hollowmere}, Web-Version und Desktop-Apps),</li>
           <li>das Desktop-Spiel Clumsy Cove und seinen Online-Dienst unter {SERVICES.cove},</li>
+          <li>das Browser-Spiel Exfil unter {SERVICES.exfil},</li>
           <li>den Tretu-Minecraft-Server und sein Dashboard unter {SERVICES.minecraft},</li>
           <li>die Statusseite unserer Dienste ({SERVICES.status}),</li>
           <li>unsere Community-Server auf TeamSpeak und Discord sowie unsere Profile in sozialen Netzwerken.</li>
@@ -81,7 +82,7 @@ export function DatenschutzDe() {
           </li>
           <li>
             Mit deinem Tretu-Konto meldest du dich bei allen Diensten an – eine andere Anmeldung haben die Dienste nicht mehr
-            (Gastzugänge in Play und Hollowmere bleiben). Die Dienste erhalten dabei nur die Angaben, die sie für ihre Funktion
+            (Gastzugänge in Play, Hollowmere und Exfil bleiben). Die Dienste erhalten dabei nur die Angaben, die sie für ihre Funktion
             brauchen.
           </li>
           <li>
@@ -198,7 +199,7 @@ export function DatenschutzDe() {
             ],
             [
               "Weitere Einstellungen (lokaler Speicher)",
-              "z. B. TRT-Avatare auf tretu.de, Ton- und Vorleseeinstellungen in Play und Saga, lokale Spielstände und Einstellungen in Hollowmere.",
+              "z. B. TRT-Avatare auf tretu.de, Ton- und Vorleseeinstellungen in Play und Saga, lokale Spielstände und Einstellungen in Hollowmere und Exfil, in Exfil auch Spieldateien zum Spielen ohne Verbindung.",
               "bis du sie löschst",
             ],
           ]}
@@ -236,7 +237,7 @@ export function DatenschutzDe() {
         </Sub>
         <Sub title="Anmeldung bei unseren Diensten">
           <P>
-            Alle Tretu-Dienste ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove und das Minecraft-Dashboard) melden dich
+            Alle Tretu-Dienste ({SERVICES.hub}, Saga, Tretu Play, Hollowmere, Clumsy Cove, Exfil und das Minecraft-Dashboard) melden dich
             ausschließlich über „Mit Tretu-Konto anmelden“ an; eigene Passwörter oder Anmeldungen über Discord, Google oder Apple
             gibt es in den Diensten nicht mehr. Bei der Anmeldung übermittelt das Tretu-Konto dem jeweiligen Dienst per OpenID
             Connect deine Tretu-ID, Benutzername, Anzeigename, Profilbild, E-Mail-Adresse samt Bestätigungsstatus, Sprache, Rollen,
@@ -494,7 +495,7 @@ export function DatenschutzDe() {
         </Sub>
       </Section>
 
-      <Section id="hollowmere" title="11. Hollowmere und Clumsy Cove">
+      <Section id="hollowmere" title="11. Hollowmere, Clumsy Cove und Exfil">
         <P>
           Hollowmere ist ein Spiel für Browser und Desktop. Website ({SERVICES.hollowmere}) und Spielserver betreiben wir auf
           unserem Server in Deutschland; als Spielserver nutzen wir die Open-Source-Software Nakama, die wir selbst betreiben.
@@ -567,6 +568,44 @@ export function DatenschutzDe() {
           <P>
             Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Löschst du dein Tretu-Konto,
             löscht der Dienst alle Daten dazu.
+          </P>
+        </Sub>
+        <Sub title="Exfil">
+          <P>
+            Exfil ({SERVICES.exfil}) ist ein Einzelspieler-Spiel im Browser. Ein Tretu-Konto ist freiwillig: Spielst du als Gast,
+            bleiben Spielstand und Einstellungen in deinem Browser. Meldest du dich an, speichern wir auf unserem Server:
+          </P>
+          <UL>
+            <li>
+              Konto: Tretu-ID, Name, Profilbild, E-Mail-Adresse samt Bestätigungsstatus, Sprache, eine mögliche Sperre, Spielzeit
+              und den Zeitpunkt deiner letzten Aktivität, die Anmelde-Tokens des Tretu-Kontos sowie Sitzungen mit IP-Adresse und
+              Browser-Kennung (sie laufen spätestens 30 Tage nach der letzten Nutzung ab).
+            </li>
+            <li>
+              Spielstand: Rufname, Fraktion, Fortschritt, Ausrüstung und Spielgeld. Übernimmst du einen Gast-Spielstand in dein
+              Konto, kommt er dazu. Während eines Raids speichern wir außerdem deine Spieleingaben, damit der Server das Ergebnis
+              nachrechnen kann. Einen ersetzten Spielstand bewahren wir 30 Tage auf.
+            </li>
+            <li>
+              Flohmarkt: deine Angebote mit deinem Namen, für andere sichtbar, sowie Käufe und Verkäufe. Beendete Angebote löschen
+              wir nach 30 Tagen, Käufe und Verkäufe nach 60 Tagen.
+            </li>
+            <li>
+              Bestenlisten und Spielerkarte: Name, Profilbild, Rufname, Fraktion, Level, Statistiken und Auszeichnungen sind
+              öffentlich sichtbar, ebenso der Tag, seit dem du dabei bist.
+            </li>
+            <li>
+              Meldungen über besondere Raids: öffentlich mit gekürztem Namen (z. B. „Ka…x“), Ort, Wert der Beute und besiegtem Boss,
+              14 Tage lang.
+            </li>
+            <li>
+              Ergebnisse deiner Raids, Spielzeit und Auszeichnungen gehen an dein Profil auf {SERVICES.hub} (Abschnitt 7).
+            </li>
+          </UL>
+          <P>
+            Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO). Löschst du dein Tretu-Konto, löschen
+            wir dein Konto in Exfil mit Spielständen, Angeboten, Bestenlisten-Einträgen und Meldungen; von Käufen und Verkäufen
+            bleiben bis zum Ablauf der 60 Tage nur Gegenstand, Menge, Preis und Zeitpunkt ohne Bezug zu dir.
           </P>
         </Sub>
       </Section>
@@ -686,7 +725,7 @@ export function DatenschutzDe() {
       <Section id="statistik" title="17. Statistik und Statusseite">
         <Sub title="Keine Analyse- oder Tracking-Dienste">
           <P>
-            Auf {SERVICES.hub}, {SERVICES.auth}, in Saga, bei Hollowmere und im Minecraft-Dashboard setzen wir keine Analyse- oder
+            Auf {SERVICES.hub}, {SERVICES.auth}, in Saga, bei Hollowmere, in Exfil und im Minecraft-Dashboard setzen wir keine Analyse- oder
             Tracking-Werkzeuge ein (etwa Analyse-Skripte oder Zählpixel), weder eigene noch von Dritten. Tretu Play zählt Seitenaufrufe mit einer eigenen
             Statistik ohne Cookies, die nur Tagessummen speichert (<A href="#play">Abschnitt 10</A>). Spielstatistiken in
             Hollowmere erheben wir nur mit deiner Einwilligung (<A href="#hollowmere">Abschnitt 11</A>).
@@ -758,6 +797,10 @@ export function DatenschutzDe() {
             ["Sitzungen", "bis zur Abmeldung, höchstens 30 Tage (Play: 30 Tage)"],
             ["Konten, Profile, Spielstände, Inhalte", "bis zur Löschung des Kontos bzw. des Inhalts"],
             ["Anwesenheit (online/spielt)", "2 Minuten nach dem letzten Lebenszeichen"],
+            [
+              "Exfil: ersetzte Spielstände, beendete Angebote, Verkäufe, Meldungen",
+              "30 Tage; 30 Tage; 60 Tage; 14 Tage",
+            ],
             ["Gastkonten (Play)", "automatisch 30 Tage nach Ablauf der letzten Sitzung"],
             ["Auslastungsdaten TeamSpeak / Spielserver-Status", "30 Tage bzw. 2 Tage, ohne Personenbezug"],
             [

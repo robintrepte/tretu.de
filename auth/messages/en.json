@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Tretu Account",
-    "tagline": "One account for every Tretu app: tretu.de, Saga, Play, Hollowmere and Minecraft.",
+    "tagline": "One account for every Tretu app: tretu.de, Saga, Play, Hollowmere, Exfil and Minecraft.",
     "email": "Email address",
     "password": "Password",
     "username": "Username",
@@ -70,7 +70,7 @@
   },
   "register": {
     "title": "Create account",
-    "subtitle": "One account for tretu.de, Saga, Play, Hollowmere and Minecraft.",
+    "subtitle": "One account for tretu.de, Saga, Play, Hollowmere, Exfil and Minecraft.",
     "usernameHint": "3–24 characters: letters, digits, _ and -. Used in every Tretu app.",
     "displayNameHint": "How others see you. Optional – otherwise your username.",
     "passwordHint": "At least 10 characters. A sentence only you know works well.",
@@ -192,6 +192,7 @@
       "saga": "AI role-playing adventures",
       "play": "Multiplayer games in your browser",
       "hollowmere": "The creature adventure",
+      "exfil": "Get in. Get loot. Get out.",
       "mc": "Our Minecraft server"
     },
     "adminBanner": "As an admin you need two-step verification to sign in to Tretu apps.",
