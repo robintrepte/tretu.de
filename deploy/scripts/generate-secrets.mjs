@@ -37,6 +37,7 @@ export const APPS = {
   hollowmere: { host: "hollowmere.", dir: "/srv/hollowmere", db: "nakama", port: 7350 },
   "mc-dashboard": { host: "mc.", dir: "/srv/tretu-minecraft", db: "mc_dashboard", port: 8130 },
   city: { host: "city.", dir: "/srv/city", db: "city", port: 3060, pm2: "city.tretu.de" },
+  exfil: { host: "exfil.", dir: "/srv/exfil", db: "exfil", port: 3018 },
   // Clumsy Cove's service runs on another machine: no database, port or PM2 entry on this server.
   clumsycove: { host: "cove." },
 };
@@ -48,12 +49,12 @@ export const APPS = {
 export const SAGA_STORAGE_DIR = "/var/www/saga.tretu.de/public/images";
 
 /** Postgres roles (one per database) plus the read-only role auth uses for the legacy import. */
-export const DB_ROLES = ["tretu_web", "tretu_auth", "saga", "play", "mc_dashboard", "city", "nakama", "tretu_legacy_reader"];
+export const DB_ROLES = ["tretu_web", "tretu_auth", "saga", "play", "mc_dashboard", "city", "exfil", "nakama", "tretu_legacy_reader"];
 
 /** Apps that sign platform calls (contract §1) and the ones that receive webhooks (convention path). */
-export const SIGNING_APPS = ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"];
-const WEBHOOK_APPS = ["saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove"];
-const CONFIDENTIAL_CLIENTS = ["tretu-web", "saga", "play", "mc-dashboard", "city"];
+export const SIGNING_APPS = ["tretu-web", "auth", "saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove", "exfil"];
+const WEBHOOK_APPS = ["saga", "play", "hollowmere", "mc-dashboard", "city", "clumsycove", "exfil"];
+const CONFIDENTIAL_CLIENTS = ["tretu-web", "saga", "play", "mc-dashboard", "city", "exfil"];
 
 const hex = (bytes) => randomBytes(bytes).toString("hex");
 const b64url = (bytes) => randomBytes(bytes).toString("base64url");
@@ -78,6 +79,7 @@ export function completeSecrets(existing = {}) {
   put("auth.betterAuthSecret", () => b64url(48));
   put("saga.authSecret", () => b64url(48));
   put("play.betterAuthSecret", () => b64url(48));
+  put("exfil.authSecret", () => b64url(48));
   put("nakama.sessionKey", () => hex(24));
   put("nakama.refreshKey", () => hex(24));
   put("nakama.httpKey", () => hex(24));
@@ -106,6 +108,7 @@ export function urls(domain) {
     mc: base("mc-dashboard"),
     city: base("city"),
     clumsycove: base("clumsycove"),
+    exfil: base("exfil"),
     mcp: `https://mcp.hollowmere.${domain}`,
   };
 }
@@ -119,6 +122,7 @@ export function appsJson(domain, s) {
     "mc-dashboard": `${u.mc}/api/tretu/webhook`,
     city: `${u.city}/api/tretu/webhook`,
     clumsycove: `${u.clumsycove}/api/tretu/webhook`,
+    exfil: `${u.exfil}/api/tretu/webhook`,
   };
   return Object.fromEntries(
     SIGNING_APPS.map((app) => [app, WEBHOOK_APPS.includes(app) ? { secret: s[`app.${app}`], webhook: webhook[app] } : { secret: s[`app.${app}`] }])
@@ -137,6 +141,7 @@ export function statusTargets(domain) {
     { id: "mc-dashboard", url: `${u.mc}/api/health` },
     { id: "city", url: `${u.city}/api/health` },
     { id: "clumsycove", url: `${u.clumsycove}/api/health` },
+    { id: "exfil", url: `${u.exfil}/api/health` },
   ];
 }
 
@@ -177,6 +182,13 @@ export function oauthClientsJson(domain, s) {
       name: "Tretu City",
       redirectUris: [`${u.city}/auth/callback`],
       postLogoutRedirectUris: [`${u.city}/`],
+    },
+    exfil: {
+      type: "confidential",
+      secret: s["oauth.exfil"],
+      name: "Exfil",
+      redirectUris: [`${u.exfil}/api/auth/oauth2/callback/tretu`],
+      postLogoutRedirectUris: [`${u.exfil}/`],
     },
     hollowmere: {
       type: "public",
@@ -423,6 +435,27 @@ function specs(domain, s) {
         "# Optional limits (defaults shown)\n# CITY_CHECKPOINT_MINUTES=10\n# CITY_UNLOAD_MINUTES=10\n# CITY_MAX_RUNNING=10\n# CITY_MAX_UNATTENDED_SPEED=1",
       ],
     },
+    exfil: {
+      file: "exfil/.env.local",
+      target: `${APPS.exfil.dir}/.env.local`,
+      doc: "exfil DEPLOY.md",
+      lines: [
+        ["DATABASE_URL", { db: ["exfil", "exfil"] }],
+        ["BETTER_AUTH_URL", u.exfil],
+        ["NEXT_PUBLIC_SITE_URL", u.exfil, "inlined at build time: rebuild after changes"],
+        ["BETTER_AUTH_SECRET", G("exfil.authSecret"), "import the existing one: a new value signs everyone out"],
+        "# Tretu-Konto (confidential client exfil): the only sign-in; set all three or none (then guests only)",
+        ["TRETU_AUTH_ISSUER", u.auth],
+        ["TRETU_AUTH_CLIENT_ID", "exfil"],
+        ["TRETU_AUTH_CLIENT_SECRET", G("oauth.exfil")],
+        "# Tretu platform (contract §3–§4): signed events; webhooks at /api/tretu/webhook",
+        ["TRETU_PLATFORM_URL", u.web],
+        ["TRETU_APP_ID", "exfil"],
+        ["TRETU_APP_SECRET", G("app.exfil")],
+        ["TRETU_LEGAL_URL", u.web],
+        "# Optional (defaults shown)\n# DATABASE_POOL_MAX=10\n# EXFIL_REPLAY_THREADS=2",
+      ],
+    },
     clumsycove: {
       file: "clumsycove/.env",
       target: "the env file of the Clumsy Cove service on ITS machine, not on the Tretu server",
@@ -577,6 +610,7 @@ const IMPORT_SECRET_KEYS = {
   "mc-dashboard": { TRETU_APP_SECRET: "app.mc-dashboard", TRETU_AUTH_CLIENT_SECRET: "oauth.mc-dashboard" },
   city: { TRETU_APP_SECRET: "app.city", TRETU_AUTH_CLIENT_SECRET: "oauth.city" },
   clumsycove: { TRETU_APP_SECRET: "app.clumsycove" },
+  exfil: { BETTER_AUTH_SECRET: "exfil.authSecret", TRETU_APP_SECRET: "app.exfil", TRETU_AUTH_CLIENT_SECRET: "oauth.exfil" },
 };
 const MIN_IMPORTED_SECRET = 16;
 

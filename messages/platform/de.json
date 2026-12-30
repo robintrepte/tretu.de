@@ -39,6 +39,7 @@
     "minecraft": "Minecraft",
     "city": "Tretu City",
     "clumsycove": "Clumsy Cove",
+    "exfil": "Exfil",
     "tretu-web": "tretu.de",
     "auth": "Tretu-Konto",
     "platform": "Tretu"
@@ -104,6 +105,13 @@
         "playtime": "Spielzeit",
         "hours": "{hours, plural, one {# Stunde} other {# Stunden}}",
         "milestones": "Meilensteine"
+      },
+      "exfil": {
+        "playtime": "Spielzeit",
+        "hours": "{hours, plural, one {# Stunde} other {# Stunden}}",
+        "raids": "Raids",
+        "extractions": "Lebend zurück",
+        "bosses": "Bosse besiegt"
       }
     },
     "linkedTitle": "Verknüpfte Konten",
@@ -227,6 +235,7 @@
       "minecraft": "Minecraft",
       "city": "Tretu City",
       "clumsycove": "Clumsy Cove",
+      "exfil": "Exfil",
       "community": "Community"
     }
   },

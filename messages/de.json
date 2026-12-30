@@ -9,6 +9,7 @@
     "games": "Spiele",
     "minecraft": "Minecraft",
     "clumsyCove": "Clumsy Cove",
+    "exfil": "Exfil",
     "hollowmere": "Hollowmere",
     "city": "Tretu City",
     "saga": "Saga"
@@ -94,7 +95,7 @@
     },
     "datenschutz": {
       "title": "Datenschutz",
-      "description": "Datenschutzerklärung für tretu.de und alle Tretu-Dienste: Tretu-Konto, Saga, Play, Hollowmere, Clumsy Cove, Minecraft, TeamSpeak und Discord."
+      "description": "Datenschutzerklärung für tretu.de und alle Tretu-Dienste: Tretu-Konto, Saga, Play, Hollowmere, Clumsy Cove, Exfil, Minecraft, TeamSpeak und Discord."
     },
     "agb": {
       "title": "AGB",
@@ -106,7 +107,7 @@
     },
     "status": {
       "title": "Status",
-      "description": "Aktueller Status aller Tretu-Dienste: Website, Tretu-Konto, Saga, Play, Hollowmere, Minecraft-Dashboard, Tretu City und Clumsy Cove, mit Verfügbarkeit der letzten 24 Stunden und 90 Tage."
+      "description": "Aktueller Status aller Tretu-Dienste: Website, Tretu-Konto, Saga, Play, Hollowmere, Minecraft-Dashboard, Tretu City, Clumsy Cove und Exfil, mit Verfügbarkeit der letzten 24 Stunden und 90 Tage."
     }
   },
   "notFound": {

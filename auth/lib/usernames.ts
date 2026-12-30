@@ -10,7 +10,7 @@ export const RESERVED_USERNAMES = new Set([
   "admin", "administrator", "root", "system", "support", "help", "hilfe", "moderator", "mod", "staff", "team",
   "tretu", "tretu-de", "official", "offiziell", "api", "auth", "konto", "account", "login", "logout", "register",
   "registrieren", "settings", "einstellungen", "u", "user", "users", "me", "null", "undefined", "anonymous",
-  "guest", "gast", "saga", "play", "hollowmere", "minecraft", "mc", "discord", "teamspeak", "impressum",
+  "guest", "gast", "saga", "play", "hollowmere", "exfil", "minecraft", "mc", "discord", "teamspeak", "impressum",
   "datenschutz", "agb", "privacy", "terms", "platform", "stats", "status", "www", "mail", "noreply", "no-reply",
 ])
 

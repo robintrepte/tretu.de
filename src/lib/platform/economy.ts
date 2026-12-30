@@ -57,6 +57,7 @@ export const STAT_XP_RULES: Record<string, { xp: number; per: number }> = {
   "minecraft.playtime.minutes": { xp: 1, per: 5 },
   "city.playtime.minutes": { xp: 1, per: 5 },
   "clumsycove.playtime.minutes": { xp: 1, per: 5 },
+  "exfil.playtime.minutes": { xp: 1, per: 5 },
 };
 
 export function xpForStatIncrement(key: string, before: number, after: number): number {

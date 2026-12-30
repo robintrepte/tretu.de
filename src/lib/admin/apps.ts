@@ -7,7 +7,7 @@ export type EcosystemApp = {
   name: string;
   /** Public site. */
   url: string;
-  /** The app's own admin, or null (Hollowmere, Tretu City and Clumsy Cove have no web admin). */
+  /** The app's own admin, or null (Hollowmere, Tretu City, Clumsy Cove and Exfil have no web admin). */
   adminUrl: string | null;
   /** Deep link into the app's admin user list for one Tretu sub. */
   userAdminUrl: ((sub: string) => string) | null;
@@ -40,6 +40,7 @@ export const ECOSYSTEM_APPS: readonly EcosystemApp[] = [
   { id: "hollowmere", name: "Hollowmere", url: "https://hollowmere.tretu.de", adminUrl: null, userAdminUrl: null },
   { id: "city", name: "Tretu City", url: "https://city.tretu.de", adminUrl: null, userAdminUrl: null },
   { id: "clumsycove", name: "Clumsy Cove", url: "https://cove.tretu.de", adminUrl: null, userAdminUrl: null },
+  { id: "exfil", name: "Exfil", url: "https://exfil.tretu.de", adminUrl: null, userAdminUrl: null },
 ];
 
 const BY_ID = new Map(ECOSYSTEM_APPS.map((a) => [a.id, a]));

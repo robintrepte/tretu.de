@@ -7,6 +7,7 @@ const APPS = [
   { id: "saga", name: "Saga", url: "https://saga.tretu.de", color: "#7c3aed" },
   { id: "play", name: "Play", url: "https://play.tretu.de", color: "#0ea5e9" },
   { id: "hollowmere", name: "Hollowmere", url: "https://hollowmere.tretu.de", color: "#16a34a" },
+  { id: "exfil", name: "Exfil", url: "https://exfil.tretu.de", color: "#b45309" },
   { id: "mc", name: "Minecraft", url: "https://mc.tretu.de", color: "#65a30d" },
 ] as const
 

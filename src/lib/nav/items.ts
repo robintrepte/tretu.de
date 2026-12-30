@@ -27,6 +27,7 @@ const GAMES_NAV_ITEM: NavItem = {
   children: [
     { labelKey: "minecraft", href: "https://mc.tretu.de", external: true },
     { labelKey: "clumsyCove", href: "https://cove.tretu.de", external: true },
+    { labelKey: "exfil", href: "https://exfil.tretu.de", external: true },
     { labelKey: "hollowmere", href: "https://hollowmere.tretu.de", external: true },
     { labelKey: "city", href: "https://city.tretu.de", external: true },
     { labelKey: "saga", href: "https://saga.tretu.de", external: true },

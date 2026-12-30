@@ -68,6 +68,7 @@ export const KNOWN_SERVICES: Record<string, { name: string; host: string }> = {
   "mc-dashboard": { name: "Minecraft-Dashboard", host: "mc.tretu.de" },
   city: { name: "Tretu City", host: "city.tretu.de" },
   clumsycove: { name: "Clumsy Cove", host: "cove.tretu.de" },
+  exfil: { name: "Exfil", host: "exfil.tretu.de" },
 };
 
 /** Order and URLs used when TRETU_STATUS_TARGETS_JSON is not set (contract §0). */
@@ -80,6 +81,7 @@ const DEFAULT_TARGETS: { id: string; url: string }[] = [
   { id: "mc-dashboard", url: "https://mc.tretu.de/api/health" },
   { id: "city", url: "https://city.tretu.de/api/health" },
   { id: "clumsycove", url: "https://cove.tretu.de/api/health" },
+  { id: "exfil", url: "https://exfil.tretu.de/api/health" },
 ];
 
 const MAX_TARGETS = 20;

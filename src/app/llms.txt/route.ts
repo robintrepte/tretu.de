@@ -24,6 +24,7 @@ ${DEFAULT_DESCRIPTION}
 - Minecraft Map: ${SITE_URL}/map
 - Minecraft servers: https://mc.tretu.de
 - Clumsy Cove (co-op island game): https://cove.tretu.de
+- Exfil (single-player extraction game): https://exfil.tretu.de
 - Hollowmere: https://hollowmere.tretu.de
 - Tretu City: https://city.tretu.de
 - Saga: https://saga.tretu.de

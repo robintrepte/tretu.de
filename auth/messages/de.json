@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Tretu-Konto",
-    "tagline": "Ein Konto für alle Tretu-Apps: tretu.de, Saga, Play, Hollowmere und Minecraft.",
+    "tagline": "Ein Konto für alle Tretu-Apps: tretu.de, Saga, Play, Hollowmere, Exfil und Minecraft.",
     "email": "E-Mail-Adresse",
     "password": "Passwort",
     "username": "Benutzername",
@@ -70,7 +70,7 @@
   },
   "register": {
     "title": "Konto erstellen",
-    "subtitle": "Ein Konto für tretu.de, Saga, Play, Hollowmere und Minecraft.",
+    "subtitle": "Ein Konto für tretu.de, Saga, Play, Hollowmere, Exfil und Minecraft.",
     "usernameHint": "3–24 Zeichen: Buchstaben, Ziffern, _ und -. Gilt in allen Tretu-Apps.",
     "displayNameHint": "So sehen dich andere. Optional – sonst dein Benutzername.",
     "passwordHint": "Mindestens 10 Zeichen. Am besten ein Satz, den nur du kennst.",
@@ -192,6 +192,7 @@
       "saga": "KI-Rollenspiele und Abenteuer",
       "play": "Multiplayer-Spiele im Browser",
       "hollowmere": "Das Kreaturen-Abenteuer",
+      "exfil": "Rein, Beute holen, raus",
       "mc": "Unser Minecraft-Server"
     },
     "adminBanner": "Als Admin brauchst du die Bestätigung in zwei Schritten, um dich bei Tretu-Apps anzumelden.",
