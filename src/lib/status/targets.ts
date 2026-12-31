@@ -69,6 +69,7 @@ export const KNOWN_SERVICES: Record<string, { name: string; host: string }> = {
   city: { name: "Tretu City", host: "city.tretu.de" },
   clumsycove: { name: "Clumsy Cove", host: "cove.tretu.de" },
   exfil: { name: "Exfil", host: "exfil.tretu.de" },
+  whiteout: { name: "Whiteout Hamburg", host: "whiteout.tretu.de" },
 };
 
 /** Order and URLs used when TRETU_STATUS_TARGETS_JSON is not set (contract §0). */
@@ -82,6 +83,7 @@ const DEFAULT_TARGETS: { id: string; url: string }[] = [
   { id: "city", url: "https://city.tretu.de/api/health" },
   { id: "clumsycove", url: "https://cove.tretu.de/api/health" },
   { id: "exfil", url: "https://exfil.tretu.de/api/health" },
+  { id: "whiteout", url: "https://whiteout.tretu.de/api/health" },
 ];
 
 const MAX_TARGETS = 20;

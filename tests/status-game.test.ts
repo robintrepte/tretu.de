@@ -216,6 +216,7 @@ test("certificate warnings: thresholds 14 and 3 days, once each, German message"
       "city.tretu.de:443",
       "cove.tretu.de:443",
       "exfil.tretu.de:443",
+      "whiteout.tretu.de:443",
       "map.tretu.de:443",
       "mcp.hollowmere.tretu.de:8443",
     ]

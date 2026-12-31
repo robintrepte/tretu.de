@@ -22,6 +22,7 @@ import done before any app's Tretu-only version is opened to members (`deploy/GO
 | Minecraft dashboard | mc.tretu.de | tretu-minecraft/dashboard | mc-dashboard | 8130 | mc_dashboard |
 | Tretu City | city.tretu.de | city.tretu.de | city.tretu.de | 3060 | city |
 | Exfil | exfil.tretu.de | exfil | exfil | 3018 | exfil |
+| Whiteout Hamburg | whiteout.tretu.de | division | whiteout | 3062 | whiteout |
 | Clumsy Cove service | cove.tretu.de | spiel (`Server/vermittlung`) | – (another machine) | – | – |
 
 One Postgres server on the same machine, one database per app. Clumsy Cove's service is the exception: it runs on another
@@ -49,7 +50,7 @@ Local dev/test Postgres (already running in the build container): `postgres://po
 | `TRETU_APP_SECRET` | random, 32+ bytes | apps signing requests / verifying webhooks |
 | `TRETU_LEGAL_URL` | `https://tretu.de` (default) | footer links |
 
-App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `city`, `clumsycove` (its login client is `clumsy-cove`), `exfil`.
+App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `city`, `clumsycove` (its login client is `clumsy-cove`), `exfil`, `whiteout`.
 
 ## 2. Identity: auth.tretu.de (OIDC provider)
 
@@ -75,6 +76,7 @@ App IDs: `tretu-web`, `auth`, `saga`, `play`, `hollowmere`, `mc-dashboard`, `cit
 | mc-dashboard | confidential | `https://mc.tretu.de/auth/callback` |
 | city | confidential | `https://city.tretu.de/auth/callback` |
 | exfil | confidential | `https://exfil.tretu.de/api/auth/oauth2/callback/tretu` |
+| whiteout | confidential | `https://whiteout.tretu.de/auth/callback` |
 | hollowmere | public (PKCE only) | `https://hollowmere.tretu.de/auth/callback`, `http://127.0.0.1/callback` (loopback: any port allowed, RFC 8252 §7.3) |
 | clumsy-cove | public (PKCE only) | `http://127.0.0.1/callback` (loopback, any port; no https address, so no CORS origin) |
 

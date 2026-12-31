@@ -74,6 +74,7 @@ the database at boot and by `npm run clients:sync` (removed clients are disabled
   "mc-dashboard": { "type": "confidential", "secret": "…", "name": "Minecraft", "redirectUris": ["https://mc.tretu.de/auth/callback"] },
   "city":         { "type": "confidential", "secret": "…", "name": "Tretu City", "redirectUris": ["https://city.tretu.de/auth/callback"] },
   "exfil":        { "type": "confidential", "secret": "…", "name": "Exfil",     "redirectUris": ["https://exfil.tretu.de/api/auth/oauth2/callback/tretu"] },
+  "whiteout":     { "type": "confidential", "secret": "…", "name": "Whiteout Hamburg", "redirectUris": ["https://whiteout.tretu.de/auth/callback"], "postLogoutRedirectUris": ["https://whiteout.tretu.de/"] },
   "hollowmere":   { "type": "public",                      "name": "Hollowmere","redirectUris": ["https://hollowmere.tretu.de/auth/callback", "http://127.0.0.1/callback"] },
   "clumsy-cove":  { "type": "public",                      "name": "Clumsy Cove", "redirectUris": ["http://127.0.0.1/callback"], "postLogoutRedirectUris": ["https://cove.tretu.de/"] }
 }
